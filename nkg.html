@@ -22,14 +22,12 @@
 
     /* Mobile Header (Mobile screen par show hoga) */
     .mobile-header {
-      background: #4f46e5;
-      color: white;
       _padding: 12px 15px;
       align-items: center;
       justify-content: space-between;
     }
 
-    .mobile-header button {
+    .mobile-header button, .mobile-header a, .mobile-header label {
       background: rgba(255, 255, 255, 0.2);
       border: none;
       color: red;
@@ -49,10 +47,7 @@
       width: 100%;
     }
 
-    .main-content {
-      flex: 1;
-      padding: 10px;
-    }
+    .main-content { flex: 1; padding: 10px; }
 
     /* Center Iframe */
     .center-iframe {
@@ -67,19 +62,10 @@
     /* Mobile Screen Responsive CSS Rules      */
     /* ======================================= */
     @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-      }
-
-
+      body { flex-direction: column;}
       /* Mobile header show hoga */
-      .mobile-header {
-        display: flex;
-      }
-
-      .main-wrapper {
-        height: calc(100vh - 50px);
-      }
+      .mobile-header {display: flex;}
+      .main-wrapper { height: calc(100vh - 50px);}
     }
 	
 	/* Chrome, Safari, aur New Edge ke liye */
@@ -89,29 +75,8 @@
 	}
 
 
-	.main-content{border:0px solid red; max-height:100vh; overflow:auto;}
+	.main-content{border:1px solid transparent; max-height:100vh; overflow:auto;}
 	
-	a				{text-decoration: none; text-align:left; color:seagreen;}
-	a:hover	{background-color:black; color:white;}
-
-	div#main-links a{
-			display: inline-block; 
-			padding:5px; 
-			margin:4px 10px; 
-			border-radius:8px; 
-			white-space: nowrap;
-			
-			overflow:auto;
-			scrollbar-width: thin; /* Options: auto | thin | none */
-			
-			
-			min-width:170px;
-			max-width:30vw;
-			font-size:1.0em; 
-			
-			color:black;
-			background-color:pink;
-		}
 		
 	.if{color:#222222; padding:2px 6px; font-size:0.8em; border-radius:5px; }
 	.if:hover{ background-color:cyan; }
@@ -122,9 +87,11 @@
 	.link2:hover{ background-color:cyan; border:1px solid blue; }
 	
 	.mobile-header button:hover{ background-color:cyan; }
-	.mobile-header{background-color:pink; padding-bottom:3px;}
-	body{background:none; background-color:gray; }
+	.0mobile-header{background-color:pink; padding-bottom:3px;}
+	//body{background:none; background-color:gray0; }
 	
+	a				{text-decoration: none; text-align:left; color:seagreen;}
+	a:hover	{background-color:black; color:white;}
 	</style>
 </head>
 
@@ -135,8 +102,7 @@
     <div class="mobile-header">
       <button id="b1" onclick="showLinksPane()">☰ L </button>
       <button id="b2" onclick="showFramePane()">☰ F </button>
-	  <a class="link2" id="reload">NK</a>
-	  <a class="link2" id="ifb"> IFB </a>
+	  <a class="link2" id="reload">Reload-Page</a>
 	  <div class="if"> <label> <input type="checkbox" id="cb1"> iFrame</label> </div>
 	  <div class="if"> <label> <input type="checkbox" id="cb2"> Random ID</label> </div>
     </div>
@@ -148,56 +114,199 @@
     </div>
   </div>
 
+<style>
+div.link-group{
+	border:2px groove red;
+	padding:10px;
+	margin: 20px 0px;
+	border-radius:10px;
+	background-color:skyblue;
+}
+div.link-header:hover{background-color:lime;}
+div.link-header{
+	margin-bottom: 20px;
+	
+	font-size:1.2em;
+	font-style:italic;
+	font-weight:bold;
+	
+	background-color:tomato;
+	border:2px groove transparent;
+	padding:2px 10px;
+	//margin: 5px 10px;
+	border-radius:10px;
+}
+div.link-data a:hover{	background-color:red;}
+div.link-data a{
+	font-style:italic;
+	font-weight:bold;
+	background-color:green;
+	color:white;
+
+	display: inline-block; 
+	padding:5px; 
+	margin:4px 10px; 
+	border-radius:8px; 
+	white-space: nowrap;
+	
+	overflow:auto;
+	scrollbar-width: thin; /* Options: auto | thin | none */
+	
+	min-width:180px;
+	max-width:30vw;
+	font-size:1.0em; 
+}
+
+
+</style>
   <script>
+	const RN_KEY = 'rnd='+Math.floor(Math.random()*10000);
 //		window.location.href = "https://example.com"; // open in same tab...
 //		window.open("https://example.com", "_blank"); // open in new tab
 
-	  document.getElementById("reload").href = window.location.href;
-	  document.getElementById("ifb").href = "https://nkg26.github.io/ifb/see.html";
+  document.getElementById("reload").href = window.location.href;
 
   var UrlKeyMap;
   window.addEventListener('DOMContentLoaded', () => {UrlKeyMap = new URLSearchParams(window.location.search);});
   
-  // menu links and all...
-  const TAB = [
-	{url:"https://forms.gle/6dQ2ZrhGcTyeewcSA", name:"G-Form 2611"},
+ // menu links and all...
+  const TAB = [];
+  
+  const temp_TAB1 = [
+  ];
+  
+  const temp_TAB2 = [
 	{url:"https://nkg26.github.io/NE", name:"Home"},
+	{url:"https://nkg26.github.io/NE/resources/location-ne.html", name:"Google Location"},
+	{url:"https://nkg26.github.io/NE/resources/contact-us.html", name:"Contact Us"},
+	{url:"https://nkg26.github.io/libs/html/qr-gen.html", name:"QR Code Generator", target:"_iframe"},
+	{url:"https://nkg26.github.io/libs/html/qr-gen2.html", name:"QR Gen - 2", target:"_iframe"},
+//	{url:"https://www.the-qrcode-generator.com", name:"QR Code Generator", target:"_iframe"},
+  ];
+
+  const temp_TAB3 = [
+	{url:"https://dealerportal.ifbsupport.com", name:"IFB Dealer Portal", target:"_this"},
+	{url:"https://www.ifbappliances.com", name:"IFB - Official"},
+	{url:"https://www.flipkart.com", name:"Flipkart"},
+	{url:"https://www.amazon.in", name:"Amazon"},
+  ]
+  
+// ifb-ne
+  const temp_TAB4 = [
+	{url:"https://nkg26.github.io/ifb", name:"NE-IFB - Home"},
+	{url:"https://nkg26.github.io/ifb/res/sapcodes/sap.html", name:"AI SAP - 261111"},
+	{url:"https://nkg26.github.io/ifb/see.html", name:"See 1 - delete", target:"_this"},
+//	{url:"https://nkg26.github.io/ifb/see2.html", name:"IFB-Dyn See 2", target:"_this"},
+	{url:"https://nkg26.github.io/ifb/see3.html", name:"G-Sheet See 3", target:"_this"},
+	{url:"https://nkg26.github.io/ifb/webp.html", name:"IFB-Planogram(webp)", target:"_this"},
+	{url:"https://nkg26.github.io/ifb/res/sapcodes/sap.html", name:"AI SAP - 261111"},
+	
+	{url:"https://nkg26.github.io/ifb/res/sapcodes/tmp_ifb_table.html", name:"AI IFB Table"},
+	{url:"https://nkg26.github.io/ifb/res/sapcodes/sap.html", name:"AI SAP - 261111"},
+  ];
+  
+// google form/drive
+  const temp_TAB5 = [
+	{url:"https://forms.gle/6dQ2ZrhGcTyeewcSA", name:"G-Form 2611"},
+	{url:"https://docs.google.com/spreadsheets/d/12eDPew8w6gOywSvrUd6RPuxP_vg7c-wRLrKHVPX5u78", name:"Google-IMG Pruchase", target:"_this"},
+	{url:"https://sites.google.com/view/nkgarg", name:"Google Site - nkgarg"},
+	{url:"https://sites.google.com/view/nitin-enterprises", name:"Google Site - nitin-enterprises"},
+  ];
+  
+// oth
+  const temp_TAB99 = [
 	{url:"https://nkg26.github.io/NE/consumer.html", name:"Customer", target:"_this"},
 	{url:"https://nkg26.github.io/NE/testing/txtreader.html", name:"Dynamic File"},
-
 	{url:"https://nkg26.github.io/NE/2K6/all-products-table.html", name:"AllProduct - Table"},
 	{url:"https://nkg26.github.io/NE/resources/pvt-all-qr.html", name:"Payment QR"},
 	{url:"https://nkg26.github.io/NE/resources/bajaj-finanace.html", name:"Bajaj Finance"},
 	{url:"https://nkg26.github.io/NE/resources/location-ne.html", name:"Google Location"},
 	{url:"https://nkg26.github.io/NE/resources/contact-us.html", name:"Contact Us"},
 	{url:"https://nkg26.github.io/NE/tmp/naveen.html", name:"Naveen", target:"_this"},
-	  
-	{url:"https://nkg26.github.io/ifb/res/sapcodes/tmp_ifb_table.html", name:"AI IFB Table"},
-	{url:"https://nkg26.github.io/ifb/res/sapcodes/sap.html", name:"AI SAP - 261111"},
-
-	{url:"https://nkg26.github.io/ifb", name:"IFB - Home"},
-	{url:"https://nkg26.github.io/ifb/see2.html", name:"IFB-Dyn See 2", target:"_this"},
-	{url:"https://nkg26.github.io/ifb/see3.html", name:"G-Sheet See 3", target:"_this"},
-	{url:"https://nkg26.github.io/ifb/webp.html", name:"IFB-Webp", target:"_this"},
-
-	{url:"https://docs.google.com/spreadsheets/d/12eDPew8w6gOywSvrUd6RPuxP_vg7c-wRLrKHVPX5u78", name:"Google-IMG Pruchase", target:"_this"},
-	{url:"https://dealerportal.ifbsupport.com", name:"IFB Dealer Portal", target:"_this"},
-
-
-
-
-//	{url:"https://www.the-qrcode-generator.com", name:"QR Code Generator", target:"_iframe"},
-	{url:"https://nkg26.github.io/libs/html/qr-gen.html", name:"QR Code Generator", target:"_iframe"},
-	{url:"https://nkg26.github.io/libs/html/qr-gen2.html", name:"QR Gen - 2", target:"_iframe"},
-	  
+  ];
+  
+  let temp_abc = [
+	{name:'basic', list:temp_TAB1},
+	{name:'Website - Nitin Enterprises', list:temp_TAB2},
+	{name:'Online', list:temp_TAB3},
+	{name:'NE-IFB', list:temp_TAB4},
+	{name:'Google', list:temp_TAB5},
+	{name:'OTH', list:temp_TAB99},
   ];
 
-const RN_KEY = 'rnd='+Math.floor(Math.random()*10000);
 
+/// automation start...
+
+// merge all data..
+for(let i=0; i<temp_abc.length; i++){if(temp_abc[i]) TAB.push(...(temp_abc[i].list));}
+
+//console.log(TAB);  // print all....
+
+/* append uid... */
 for(let i=0; i<TAB.length; i++){if(TAB[i]) TAB[i]['uid'] = "link-id-"+i;}
+
+var html = '';
+	
+for(let i=0; i<temp_abc.length; i++){
+	if(temp_abc[i]) {
+		let ABC = temp_abc[i];
+		html += '<div class="link-group">'; 
+		html += '<div class="link-header">'+ ABC.name+ '</div>';
+		html += '<div class="link-data">'+ generateA(ABC.list)+ '</div>';
+		html += '</div>'; 
+	}
+}
+
+document.getElementById("main-links").innerHTML = html;
+showLinksPane();
+
+/*
+
+
+
+
+*/
 	  
-  function openX(index){
+  function generateA(LIST){
+	  var html = '';
+	  for(let i=0;i<LIST.length;i++)  html += '<a href="javascript:void(0);" onclick="openByUid('+"'"+LIST[i].uid+"'"+')"> '+ (i+1) +'.'+ LIST[i].name +'</a>';
+	  return html;
+  }
+  
+  function findP(KEY, VAL){
+	let list = TAB;
+	for(let i=0;i<list.length;i++) if(list[i] && VAL === list[i][KEY]) return list[i];
+	return null;
+ }
+ 
+  function findP_contains(KEY, VAL){
+	let list = TAB;
+	VAL = VAL.toLowerCase();
+	for(let i=0;i<list.length;i++) if(list[i] && list[i][KEY] && list[i][KEY].toLowerCase().includes(VAL)) return list[i];
+	return null;
+ }
+ 
+  function findP_ByUid(UID){
+	let list = TAB;
+	for(let i=0;i<list.length;i++) if(list[i] && UID === list[i]['uid']) return list[i];
+	return null;
+ }
+ 
+  function openByUid(UID){
+		//alert(UID);
+		let p  = findP_ByUid(UID);
+		openP(p);
+	}
+
+   // delete open by index...
+   function openX(index){
 	let p  = TAB[index];
+	openP(p);
+  }
+
+	  
+// master open function...
+  function openP(p){
 	let sel = document.getElementById("cb1").checked;
 	let url  = p.url;
 
@@ -206,7 +315,7 @@ for(let i=0; i<TAB.length; i++){if(TAB[i]) TAB[i]['uid'] = "link-id-"+i;}
 	
 	if(document.getElementById("cb2").checked)
 		url += (url.includes("?")?";":"?")+RN_KEY;
-
+		
 	if(sel){
 		showFramePane();
 		document.getElementById("center-iframe").src=url;
@@ -214,6 +323,7 @@ for(let i=0; i<TAB.length; i++){if(TAB[i]) TAB[i]['uid'] = "link-id-"+i;}
 		window.location.href = url; // open in same tab...
 	}
   }
+   
   
   function showLinksPane(){
 	document.getElementById("b2").style.display='inline';
@@ -235,14 +345,6 @@ for(let i=0; i<TAB.length; i++){if(TAB[i]) TAB[i]['uid'] = "link-id-"+i;}
 	}
 	return null;
  }
-  
-  
-  var html = '';
-  for(let i=0;i<TAB.length;i++){
-	  html += `<a href="javascript:void(0);" onclick='openX(${i})'> ${i+1}. ${TAB[i].name} </a>`;
-  }
-  document.getElementById("main-links").innerHTML = html;
-  showLinksPane();
   
   
 </script></body></html>
