@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>003</title>
+    <style>
+		.row-1 input{width:50px;}
+    </style>
+</head>
+<body>
+
+<div id='qr-box'></div>
+
+<script src="https://nkg26.github.io/libs/js/QRGenerator.js"></script>
+<script src="https://nkg26.github.io/NE/NE.js?a=d"></script>	
+
+		<script>
+		 // क्लास का ऑब्जेक्ट बनाएं (डिफ़ॉल्ट सेटिंग्स के साथ)
+    const qr = new QRGenerator({
+      size: 150,
+      colorDark: "#1e293b",
+      colorLight: "#ffffff"
+    });
+	
+	function showQR(input, id){
+		qr.render("#"+id, input.value);
+    //qr.render("#"+id, input.value, { colorDark: "red" });
+	}
+	
+	const my_links=[
+		{name:"Google Location", link:"https://www.google.com/maps/place/Nitin+Enterprises/@28.513619,75.9460312,21z/data=!4m6!3m5!1s0x3912f1f0e7ead553:0x595360ffe3a49837!8m2!3d28.5136666!4d75.9459368!16s%2Fg%2F11mzc4ccmh"},
+		{name:"Instagram", link:"https://www.instagram.com/nitin_enterprises_badhra"},
+		{name:"What's App - NE", link:"https://whatsapp.com/channel/0029VbCU0yOEAKWJbhKrAU0F"},
+		
+//		{link:"https://www.google.com", name:"google.com"},
+//		{link:"https://www.google.com", name:"google.com"},
+//		{link:"https://www.google.com", name:"google.com"},
+		{link:"https://www.ifbappliances.com/", name:"IFB.com"},
+		{link:"https://nkg26.github.io/NE/connect.html", name:"This Page"},
+	];	
+	
+
+  let html = '';
+  let x=0;
+my_links.forEach(P=>{
+if(P){
+		P.id = "VQR-"+(++x);
+		html += newHtmlQR(P);
+	}
+});
+
+document.getElementById('qr-box').innerHTML = html;
+my_links.forEach(P=>{showQR(P.link, P.id);});
+function newHtmlQR(P){ return ` <div class="qr"> <a href="${P.link}">${P.name} </a> <span id='${P.id}'> </span> </div>`; }
+  
+</script>
+<style>
+div.qr{ display:inline-block; border:1px solid red; padding:10px; margin:5px; border-radius:5px;}
+div.qr input{display:block; width:100%;}
+div.qr span {display:block; border:2px solid blue; width:100%; border-radius:5px; padding:-50px;}
+div.qr span:hover {border-color:green; }
+</style>
+</body>
+</html>
