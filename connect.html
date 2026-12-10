@@ -9,22 +9,24 @@
 </head>
 <body>
 
+<style>#this-url{ border:1px dashed red; padding:3px 10px; margin:5px 10px;}</style>
+<div id='this-url'></div><script>document.getElementById('this-url').innerHTML = window.location.href;</script>
 <div id='qr-box'></div>
 
 <script src="https://nkg26.github.io/libs/js/QRGenerator.js"></script>
-<script src="https://nkg26.github.io/NE/NE.js?a=d"></script>	
 
-		<script>
+<script>
 		 // क्लास का ऑब्जेक्ट बनाएं (डिफ़ॉल्ट सेटिंग्स के साथ)
     const qr = new QRGenerator({
-      size: 150,
+      size: 500,
       colorDark: "#1e293b",
       colorLight: "#ffffff"
     });
 	
-	function showQR(input, id){
-		qr.render("#"+id, input.value);
-    //qr.render("#"+id, input.value, { colorDark: "red" });
+	function showQR(value, id){
+	console.log(id+" = "+value)
+		qr.render("#"+id, value);
+    //qr.render("#"+id, value, { colorDark: "red" });
 	}
 	
 	const my_links=[
@@ -37,6 +39,8 @@
 //		{link:"https://www.google.com", name:"google.com"},
 		{link:"https://www.ifbappliances.com/", name:"IFB.com"},
 		{link:"https://nkg26.github.io/NE/connect.html", name:"This Page"},
+		{link:"https://nkg26.github.io/NE", name:"Home"},
+
 	];	
 	
 
@@ -50,13 +54,20 @@ if(P){
 });
 
 document.getElementById('qr-box').innerHTML = html;
-my_links.forEach(P=>{showQR(P.link, P.id);});
-function newHtmlQR(P){ return ` <div class="qr"> <a href="${P.link}">${P.name} </a> <span id='${P.id}'> </span> </div>`; }
+my_links.forEach(P=>{if(P)showQR(P.link, P.id);});
+
+function newHtmlQR(P){ return ` <div class="qr"> <div class="text">open <a href="${P.link}">${P.name} </a> </div><span id='${P.id}'> </span> </div>`; }
   
 </script>
 <style>
 div.qr{ display:inline-block; border:1px solid red; padding:10px; margin:5px; border-radius:5px;}
-div.qr input{display:block; width:100%;}
+div.text{  border:1px solid red;  border-radius:5px; margin:5px; text-align:center; padding:3px; margin-bottom:10px;}
+
+div.qr a{text-decoration: none;}
+div.qr a:hover{text-decoration: underline; color:red;}
+
+div.qr canvas{max-width:250px;}
+
 div.qr span {display:block; border:2px solid blue; width:100%; border-radius:5px; padding:-50px;}
 div.qr span:hover {border-color:green; }
 </style>
