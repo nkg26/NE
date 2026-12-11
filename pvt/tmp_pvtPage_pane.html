@@ -8,7 +8,6 @@
 		<div class="if"> <label> <input type="checkbox" id="cb2"> Random ID</label> </div>
 	</div>
 
-	<div id="asd"></div>
   
 	<div class="main-content">
 	
@@ -28,3 +27,79 @@
 	</div>
 	
   </div>
+  
+  <script>
+	function deleteCookies(){
+		try{
+			  //const frame = document.querySelector("iframe");
+			  const frame = document.getElementById("center-iframe");
+			  frame.contentWindow.document.cookie ="userToken=; Max-Age=0; path=/";
+			  console.log("cookie deleted...");
+		}catch(e){	  console.log("cookie deleted error : "+e);}
+	}
+
+	function showLinksPane(){
+	document.getElementById("b2").style.display='inline';
+	document.getElementById("b1").style.display='none';
+	document.getElementById("center-iframe").style.display='none';
+	document.getElementById("main-links").style.display='block';
+  }
+  
+	function showFramePane(){
+	document.getElementById("b1").style.display='inline';
+	document.getElementById("b2").style.display='none';
+	document.getElementById("center-iframe").style.display='block';
+	document.getElementById("main-links").style.display='none';
+  }
+  
+	function showLinksHtml(links_html){
+	document.getElementById("main-links").innerHTML = links_html;
+	showLinksPane();
+  }
+  
+  
+	// master open function...
+	function openP(p){
+	let sel = document.getElementById("cb1").checked;
+	let url  = p.url;
+
+	if(p['target']==='_this') sel=false;
+	if(p['target']==='_iframe') sel=true;
+	
+	if(document.getElementById("cb2").checked)
+		url += (url.includes("?")?";":"?")+RN_KEY;
+		
+	if(sel){
+		showFramePane();
+		document.getElementById("center-iframe").src=url;
+	}else{
+		window.location.href = url; // open in same tab...
+	}
+  }
+   
+	const RN_KEY = 'rnd='+Math.floor(Math.random()*10000);
+	var UrlKeyMap;
+	window.addEventListener('DOMContentLoaded', () => {UrlKeyMap = new URLSearchParams(window.location.search);});
+  
+	// menu links and all...
+	const MASTER_TAB_LIST = [];
+  
+	function getMasterPList(){
+		return MASTER_TAB_LIST;
+	}
+  
+	function generateAllLinks(LIST){
+	  var html = '';
+	  for(let i=0;i<LIST.length;i++)  html += generateHtmlLinkTag(LIST[i]);
+	  return html;
+  }
+  
+	//help function
+	function generateHtmlLinkTag(P){
+	  var html = '';
+	  html += '<a class="link" href="javascript:void(0);" onclick="openLinkByUID('+"'"+P.uid+"'"+')"> '+ P.name +'</a>';
+	  return html;
+  }
+
+	function start123(){console.log("temp pvt pagepane.html function start123() not implemented...");}
+  </script>
