@@ -5,300 +5,101 @@
   <!-- Mobile responsiveness ke liye critical viewport tag -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NE - Naveen</title>
-  <style>
-    * { 
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      display: flex;
-      height: 100vh;
-      background-color: #f4f6f9;
-      overflow: hidden;
-    }
-
-    /* Mobile Header (Mobile screen par show hoga) */
-    .mobile-header {
-      display: none;
-      background: #4f46e5;
-      color: white;
-      padding: 12px 15px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .mobile-header button {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: white;
-      padding: 8px 14px;
-      font-size: 16px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    /* Left Sidebar Styling */
-    .sidebar {
-      width: 20%;
-      min-width: 200px;
-      max-width: 250px;
-      padding: 20px;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.3s ease;
-      z-index: 1000;
-    }
-	
-    .sidebar-mi {
-      width: 100%;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.3s ease;
-		overflow-y:auto;
-		scrollbar-width: thin;        /* auto | thin | none */
-    }
-	
-    .sidebar-mi:hover {
-		overflow-y:auto;
-	}
-	
-	 div.aaa{
-	 text-align: left;
-	 }
-
-    .sidebar h2 {
-      font-size: 20px;
-      margin-bottom: 15px;
-      text-align: center;
-    }
-
-    /* Navigation Links */
-    .sidebar-mi a {
-      color: white;
-      text-decoration: none;
-      padding: 12px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 8px;
-      font-weight: bold;
-      transition: background 0.3s;
-      text-align: center;
-    }
-
-    .sidebar-mi a:hover {
-      background: rgba(255, 50, 10, 0.9);
-    }
-
-    /* Center Main Content Area */
-    .main-wrapper {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      width: 100%;
-    }
-    .main-content {
-      flex: 1;
-      padding: 10px;
-
-    }
-
-    /* Center Iframe */
-    .center-iframe {
-      width: 100%;
-      height: 98%;
-      border: 2px solid #e5e7eb;
-      border-radius: 10px;
-      background: white;
-    }
-	
-
-
-    /* ======================================= */
-    /* Mobile Screen Responsive CSS Rules      */
-    /* ======================================= */
-    @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-      }
-
-      /* Mobile header show hoga */
-      .mobile-header {
-        display: flex;
-      }
-
-      /* Sidebar ko mobile par side me hide rakhein */
-      .sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 100%;
-        transform: translateX(-100%); /* Screen ke bahar rakhega */
-        box-shadow: 2px 0 10px rgba(0,0,0,0.3);
-      }
-
-      /* Jab toggle class add hogi tab sidebar slide hokar samne aayega */
-      .sidebar.active {
-        transform: translateX(0);
-      }
-
-      .main-wrapper {
-        height: calc(100vh - 50px);
-      }
-    }
-
-
-
-	
-	.center-iframe {
-	  background: transparent;
-	}
-	body{
-		background: linear-gradient(123deg,rgba(227, 65, 11, 0.91) 0%);
-	}
-	.sidebar {
-		background: none;
-		background-color: orange;
-	}
-	.mobile-header {
-		background-color: black;
-	}
-  </style>
 </head>
 <body>
-  <!-- Left Sidebar Navigation -->
-  <div class="sidebar" id="sidebar">
-    <h5>Naveen CSR</h5>
-    <!-- Link click hone par link center frame me khulega aur mobile menu auto-close ho jayega -->
-	      <a href="https://forms.gle/6dQ2ZrhGcTyeewcSA">G-Form</a>
 
-	<div class="sidebar-mi" id="sidebar-menus"></div>
-  </div>
+<link   href0="https://nkg26.github.io/NE/pvt/tmp_pvtPage.css" rel="stylesheet">
+<script src0="https://nkg26.github.io/NE/pvt/tmp_pvtPage.js"></script>
+	
+<link   href="pvt/tmp_pvtPage.css" rel="stylesheet">
+<script src="pvt/tmp_pvtPage.js"></script>
+<div id="dynamic">  </div>
 
-  <!-- Main Content Wrapper -->
-  <div class="main-wrapper">
-    
-    <!-- Mobile Header Bar -->
-    <div class="mobile-header">
-      <span style="font-weight: bold;">Naveen Goel</span>
-      <a href="https://forms.gle/6dQ2ZrhGcTyeewcSA">G-Form</a>
+<script>
+  let pvtPage = new PVT_PAGE(); 
+
+function start123(){
+		
+		  // daily use
+		  let temp_TAB1 = [
+			{url:"https://dealerportal.ifbsupport.com", name:"Dealer Portal IFB - 1044820", target:"_this"},
+			{url:"https://nkg26.github.io/NE/connect.html", name:"Social Connect", inMenu:true },
+//			{id:"all", url:"/2K6/all-products.html", name:"All Products Card", inMenu:true },
+	//		{id:"all", url:"/2K6/all-products-table.html", name:"All Products Table", inMenu:true },
+			//{id:"cust", url:"/consumer.html", name:"Customer", inMenu:true },
+//			{id:"dhanteras", url:"/2K6/offer_latest.html", name:"Latest Offer", inMenu:true }
+			{id:"", url:"https://nkg26.github.io/NE/resources/bajaj-finanace.html", name:"Bajaj Finance", inMenu:true},
+			{id:"location-us", url:"https://nkg26.github.io/NE/resources/location-ne.html", name:"Location", inMenu:true},
+			{id:"conatct-us", url:"https://nkg26.github.io/NE/resources/pvt-all-qr.html", name:"Payment QR", inMenu:true}
+		  ];
+
+		// nitin ent  
+		  let temp_TAB2 = [
+			{url:"https://nkg26.github.io/NE/resources/location-ne.html", name:"Google Location"},
+			{url:"https://nkg26.github.io/NE/resources/contact-us.html", name:"Contact Us"},
+			{url:"https://nkg26.github.io/libs/html/qr-gen2.html", name:"QR Gen - 2", target:"_iframe"},
+		  ];
+
+		// online links
+		  let temp_TAB3 = [
+			{url:"https://www.ifbappliances.com", name:"IFB.com"},
+			{url:"https://www.flipkart.com", name:"flipkart.com"},
+			{url:"https://www.amazon.in", name:"amazon.in"},
+		  ]
+		  
+		// ifb-ne
+		  let temp_TAB4 = [
+			{url:"https://nkg26.github.io/ifb", name:"NE-IFB - Home"},
+			{url:"https://nkg26.github.io/ifb/webp.html", name:"IFB-Planogram(webp)", target:"_this"},
+		  ];
+		  
+		// google form/drive
+		  let temp_TAB5 = [
+			{url:"https://forms.gle/6dQ2ZrhGcTyeewcSA", name:"Daily G-Form 2611"},
+			{url:"https://docs.google.com/spreadsheets/d/12eDPew8w6gOywSvrUd6RPuxP_vg7c-wRLrKHVPX5u78", name:"Google-IMG Pruchase", target:"_this"},
+			{url:"https://sites.google.com/view/nkgarg", name:"G-Website - nkgarg"},
+			{url:"https://sites.google.com/view/nitin-enterprises", name:"G-Website- NE"},
+		  ];
+		  
+		// oth
+		  let temp_TAB99 = [
+		  ];
+		  
+		  let temp_abc = [
+			{name:'Daily Use', list:temp_TAB1},
+			{name:'Website - Nitin Enterprises', list:temp_TAB2},
+			{name:'NE-IFB', list:temp_TAB4},
+			{name:'Online', list:temp_TAB3},
+			{name:'Google', list:temp_TAB5},
+//			{name:'OTH', list:temp_TAB99},
+			{name:' ', list:[]},
+		  ];
 
 		
-      <button onclick="toggleSidebar()">☰ Menu</button>
-    </div>
+		
+		let TAB = pvtPage.getPList();
+		/// automation start...
+		// merge all data..
+		for(let i=0; i<temp_abc.length; i++){if(temp_abc[i]) TAB.push(...(temp_abc[i].list));}
 
-    <!-- Center Viewing Area -->
-    <div class="main-content">
-      <iframe id="center-iframe" name="center-frame" class="center-iframe" src="" target="_blank" ></iframe>
-    </div>
+		//console.log(TAB);  // print all....
 
-  </div>
-<script>
-function deleteCookies(){
-try{
-	  //const frame = document.querySelector("iframe");
-	  const frame = document.getElementById("center-iframe");
-	  frame.contentWindow.document.cookie ="userToken=; Max-Age=0; path=/";
-	  console.log("cookie deleted...");
-}catch(e){	  console.log("cookie deleted error : "+e);}
-}
-deleteCookies();
+		/* append uid... */
+		for(let i=0; i<TAB.length; i++){if(TAB[i]) TAB[i]['uid'] = "link-id-"+i;}
 
-</script>
-  <script>
-    // Sidebar toggle karne ke liye simple vanilla JS
-    function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      sidebar.classList.toggle('active');
-    }
-
-    // Link par click hote hi mobile menu close ho jaye
-    function closeSidebar() {
-      if (window.innerWidth <= 768) {
-        document.getElementById('sidebar').classList.remove('active');
-      }
-    }
-
-
-
-  var HOMR_URL = "https://nkg26.github.io/NE";
-  function FULL_URL(path){
-	  return HOMR_URL+path;
-  }
-	  
-  // menu links and all...
-  var TAB = [
-	{url:"https://nkg26.github.io/NE/connect.html", name:"Social Connect", inMenu:true },
-	  
-	{id:"all", url:"/2K6/all-products.html", name:"All Products Card", inMenu:true },
-	{id:"all", url:"/2K6/all-products-table.html", name:"All Products Table", inMenu:true },
-	//{id:"cust", url:"/consumer.html", name:"Customer", inMenu:true },
-	{id:"dhanteras", url:"/2K6/offer_latest.html", name:"Latest Offer", inMenu:true },
-	{name:"%separator%", inMenu:true},
-	{id:"", url:"/resources/bajaj-finanace.html", name:"Bajaj Finance", inMenu:true},
-	{name:"%separator%", inMenu:true},
-	{id:"location-us", url:"/resources/location-ne.html", name:"Location", inMenu:true},
-	{id:"conatct-us", url:"/resources/pvt-all-qr.html", name:"QR", inMenu:true}
-  ];
-  
-  function getObjectById(ID, start=0){
-	for(var i=(start<0?0:start); i<TAB.length; i++){
-	  var p = TAB[i];
-	  if(p!==null && p.id === ID){
-		return p;
-	  }
-	}
- }
-  
- function showPageById(ID){
-	console.log("showPageById(ID) : "+ID);
-	var p = getObjectById(ID);
-	showPageByURL(p?(p.url):"");
-  }
-  
-  function showPageByURL(URL){
-	console.log("showPageByURL(URL) : "+URL);
-	setIframeURL(HOMR_URL+URL);
-  }  
- 
-  function setIframeURL(URL){
-	closeSidebar();
-	console.log("setIframeURL(URL) : "+URL);
-	document.getElementById("center-iframe").src=URL;
-	try{
-		document.getElementById("asd").innerHTML=URL;
-		//document.getElementById("asd").style.display='none';
-	}catch{}
-	
-	deleteCookies();
- }
-  
-  var sidebar_menu_html = '';
-  for(var i=0;i<TAB.length;i++){
-	  var p = TAB[i];
-	  if(p.inMenu === true){
-		  if(p.name==='%separator%'){
-				sidebar_menu_html += `<br/>`;
-			} else {
-				// below all 3 are working fine..
-				//sidebar_menu_html += `<a href="${p.url}" target="center-frame" onclick="closeSidebar()">${p.name}</a>`;
-				// sidebar_menu_html += `<a href="?id=${p.id}" >${p.name}</a>`;
-				sidebar_menu_html += `<a href="javascript:void(0);" onclick="showPageByURL('${p.url}')" > ${p.name}</a>`;
+		var html = '';
+		for(let i=0; i<temp_abc.length; i++){
+			if(temp_abc[i]) {
+				let ABC = temp_abc[i];
+				html += '<div class="link-group">'; 
+				html += '<div class="link-header">'+ ABC.name+ '</div>';
+				html += '<div class="link-data">'+ generateAllLinks(ABC.list)+ '</div>';
+				html += '</div>'; 
 			}
 		}
-  }
-  document.getElementById("sidebar-menus").innerHTML = sidebar_menu_html;
-	  
+		showLinksHtml(html);
+	}
   </script>
 
-	<div>
-		<br/>
-	</div>
 </body>
 </html>
