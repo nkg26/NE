@@ -10,13 +10,14 @@ function open_HashLinks(event){
   if (link) {openPage(''); return; }
     
     let done = false;
+    const A = 'https://nkg26.github.io/NE/';
     
-    if (!done && done = (link = event.target.closest('a[href="#show-wm"]'))) openPage('wm.html'); 
-    if (!done && done = (link = event.target.closest('a[href="#show-ka"]'))) openPage('ka.html'); 
-    if (!done && done = (link = event.target.closest('a[href="#show-ref"]'))) openPage('ref.html');
-    if (!done && done = (link = event.target.closest('a[href="#show-ac"]'))) openPage('ac.html'); 
-    if (!done && done = (link = event.target.closest('a[href="#show-finance"]'))) openPage('resources/bajaj-finanace.html'); 
-    if (!done && done = (link = event.target.closest('a[href="#webp"]'))) openPage('https://nkg26.github.io/ifb/webp.html'); 
+    if (!done && done = (link = event.target.closest('a[href="#show-wm"]')))      openPage(A + 'wm.html'); 
+    if (!done && done = (link = event.target.closest('a[href="#show-ka"]')))      openPage(A + 'ka.html'); 
+    if (!done && done = (link = event.target.closest('a[href="#show-ref"]')))     openPage(A + 'ref.html');
+    if (!done && done = (link = event.target.closest('a[href="#show-ac"]')))      openPage(A + 'ac.html'); 
+    if (!done && done = (link = event.target.closest('a[href="#show-finance"]'))) openPage(A + 'resources/bajaj-finanace.html'); 
+    if (!done && done = (link = event.target.closest('a[href="#webp"]')))         openPage('https://nkg26.github.io/ifb/webp.html'); 
 
     if(done) return;    
     if(!link) return;
