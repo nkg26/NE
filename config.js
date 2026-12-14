@@ -22,7 +22,7 @@ class NE{
 		this.ObjMap['header.html'] = this.root+('/resources/header.html'); 
 		this.ObjMap['footer.html'] = this.root+('/resources/footer.html'); 
 		this.ObjMap['location.html'] = this.root+('/resources/location-ne.html'); 
-		this.ObjMap['finance.html'] = this.root+('/resources/bajaj-finance.html'); 
+		this.ObjMap['finance.html'] = this.root+('/res/html/finance.html'); 
 		this.ObjMap['contact.html'] = this.root+('/resources/contact-us.html'); 
 
 		this.ObjMap['payment-qr'] = [
