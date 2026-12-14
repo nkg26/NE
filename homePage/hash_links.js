@@ -11,8 +11,8 @@ function open_HashLinks(event){
     
     const A = 'https://nkg26.github.io/NE/';
     
-    if (link = event.target.closest('a[href="#show-wm"]')))     openPage(A + 'wm.html'); 
-    if (link = event.target.closest('a[href="#show-ka"]')))     openPage(A + 'ka.html'); 
+    if (link = event.target.closest('a[href="#show-wm"]'))     openPage(A + 'wm.html'); 
+    if (link = event.target.closest('a[href="#show-ka"]'))     openPage(A + 'ka.html'); 
     if (link = event.target.closest('a[href="#show-ref"]'))     openPage(A + 'ref.html');
     if (link = event.target.closest('a[href="#show-ac"]'))      openPage(A + 'ac.html'); 
     if (link = event.target.closest('a[href="#show-finance"]')) openPage(A + 'resources/bajaj-finanace.html'); 
