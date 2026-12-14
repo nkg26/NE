@@ -8,21 +8,22 @@ function open_HashLinks(event){
   // चेक करें कि क्लिक किया गया एलिमेंट या उसका पैरेंट '#vegetablestore' लिंक है या नहीं
   let link = event.target.closest('a[href="#visit-store"]');
   if (link) {openPage(''); return; }
+    
+    let done = false;
+    
+    if (!done && done = (link = event.target.closest('a[href="#show-wm"]'))) openPage('wm.html'); 
+    if (!done && done = (link = event.target.closest('a[href="#show-ka"]'))) openPage('ka.html'); 
+    if (!done && done = (link = event.target.closest('a[href="#show-ref"]'))) openPage('ref.html');
+    if (!done && done = (link = event.target.closest('a[href="#show-ac"]'))) openPage('ac.html'); 
+    if (!done && done = (link = event.target.closest('a[href="#show-finance"]'))) openPage('resources/bajaj-finanace.html'); 
+    if (!done && done = (link = event.target.closest('a[href="#webp"]'))) openPage('https://nkg26.github.io/ifb/webp.html'); 
+
+    if(done) return;    
+    if(!link) return;
   
-  if ((link = event.target.closest('a[href="#show-wm"]'))) {openPage('wm.html'); return; }
-  if ((link = event.target.closest('a[href="#show-ka"]'))) {openPage('ka.html'); return; }
-  if ((link = event.target.closest('a[href="#show-ref"]'))) {openPage('ref.html'); return; }
-  if ((link = event.target.closest('a[href="#show-ac"]'))) {openPage('ac.html'); return; }
-  if ((link = event.target.closest('a[href="#show-finance"]'))) {openPage('resources/bajaj-finanace.html'); return; }
-  
-  //https://nkg26.github.io/ifb/webp.html
-  
-  if(!link) return;
-  
-  //alert(event.target);
-  // यदि आप डिफ़ॉल्ट जंप रोककर खुद स्क्रिप्ट से हैंडल करना चाहते हैं:
-  //event.preventDefault();
-  console.log("#visit-store लिंक पर क्लिक हुआ!");
+    //alert(event.target);
+    // यदि आप डिफ़ॉल्ट जंप रोककर खुद स्क्रिप्ट से हैंडल करना चाहते हैं:
+    //event.preventDefault();
 }
 
 /*
