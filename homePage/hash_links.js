@@ -6,7 +6,7 @@ function openPage(link){
 
 function open_HashLinks(event){
   // चेक करें कि क्लिक किया गया एलिमेंट या उसका पैरेंट '#vegetablestore' लिंक है या नहीं
-  let link = event.target.closest('a[href="#visit-store"]');
+  let link = event.target.closest('a[href="#visit-store"]'); 
   if (link) {openPage(''); return; }
     
     let done = false;
