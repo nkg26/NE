@@ -15,7 +15,7 @@ function open_HashLinks(event){
     if (link = event.target.closest('a[href="#show-ka"]'))     openPage(A + 'ka.html'); 
     if (link = event.target.closest('a[href="#show-ref"]'))     openPage(A + 'ref.html');
     if (link = event.target.closest('a[href="#show-ac"]'))      openPage(A + 'ac.html'); 
-    if (link = event.target.closest('a[href="#show-finance"]')) openPage(A + 'resources/bajaj-finanace.html'); 
+    if (link = event.target.closest('a[href="#show-finance"]')) openPage(A + 'res/html/finance.html'); 
     if (link = event.target.closest('a[href="#webp"]'))         openPage('https://nkg26.github.io/ifb/webp.html'); 
 
     if(!link) return;
