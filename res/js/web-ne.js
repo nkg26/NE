@@ -37,20 +37,20 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 
 	let HTB = default_HashTagBindings; // h=html, L=link
-	HTB.push({key:'a[href="#show-wm"]', 		type:'', lookupKey:'wm.html'); 
-    HTB.push({key:'a[href="#show-ka"]', 		type:'', lookupKey:'ka.html'); 
-    HTB.push({key:'a[href="#show-ref"]', 		type:'', lookupKey:'ref.html');
-    HTB.push({key:'a[href="#show-ac"]', 		type:'', lookupKey:'ac.html'); 
-    HTB.push({key:'a[href="#show-finance"]',	type:'H', lookupKey:'finance.html'); 
-    HTB.push({key:'a[href="#webp"]', 			type:'H', lookupKey:'webp.html'); 
-    HTB.push({key:'a[href="#planogram"]', 		type:'H', lookupKey:'webp.html'}); 
-    HTB.push({key:'a[href="#about-us"],			type:'', lookupKey:''}); 
-    HTB.push({key:'a[href="#contact-us"]', 		type:'', lookupKey:''}); 
-    HTB.push({key:'a[href="#categories"]', 		type:'H', lookupKey:''}); 
-    HTB.push({key:'a[href="#visit-store"]', 	type:'H', lookupKey:''}); 
-    HTB.push({key:'a[href="#whatsapp"]', 		type:'L', lookupKey:''}); 
-    HTB.push({key:'a[href="#whatsapp-offer"]', 	type:'L', lookupKey:''}); 
-    HTB.push({key:'a[href="#google-map"]', 		type:'L', lookupKey:''}); 
+	HTB.push({key:'a[href="#show-wm"]', 		type:'', 	lookupKey:'wm.html'}); 
+    HTB.push({key:'a[href="#show-ka"]', 		type:'', 	lookupKey:'ka.html'}); 
+    HTB.push({key:'a[href="#show-ref"]', 		type:'', 	lookupKey:'ref.html'});
+    HTB.push({key:'a[href="#show-ac"]', 		type:'', 	lookupKey:'ac.html'}); 
+    HTB.push({key:'a[href="#show-finance"]',	type:'H', 	lookupKey:'finance.html'}); 
+    HTB.push({key:'a[href="#webp"]', 			type:'H', 	lookupKey:'webp.html'}); 
+    HTB.push({key:'a[href="#planogram"]', 		type:'H', 	lookupKey:'webp.html'}); 
+    HTB.push({key:'a[href="#about-us"],			type:'', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#contact-us"]', 		type:'', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#categories"]', 		type:'H', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#visit-store"]', 	type:'H', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#whatsapp"]', 		type:'L', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#whatsapp-offer"]', 	type:'L', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#google-map"]', 		type:'L', 	lookupKey:''}); 
 }
 
 
