@@ -34,6 +34,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 	_addX(default_links, 'google-map', 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
 	_addX(default_links, 'whatsapp', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
 	_addX(default_links, 'whatsapp-offer', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'); 
+	_addX(default_links, 'email', 'mailto:testing@nitinenterprises.in'); 
 
 
 	let HTB = default_HashTagBindings; // h=html, L=link
