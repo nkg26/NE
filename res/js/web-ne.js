@@ -60,6 +60,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 */
 function open_HashLinks_V2(event){
 	console.log(' -- open_HashLinks_V2() called...');
+	console.log(' -- event', event);
 	
 	let link = null; // target found link
 	default_HashTagBindings.forEach(P=>{
