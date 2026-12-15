@@ -1318,12 +1318,7 @@
         // Mobile Menu Toggle
         const mobileBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
-/*		document.addEventListener("click", function (event) {
-			// from hash_links.js
-			open_HashLinks(event);
-		});
-*/		document.addEventListener("click", open_HashLinks_V2); // from web-ne.js
-		
+		document.addEventListener("click", function (event) {open_HashLinks_V2(event);}); // from web-ne.js
         mobileBtn.addEventListener('click', () => {
             navLinks.classList.toggle('open');
         });
