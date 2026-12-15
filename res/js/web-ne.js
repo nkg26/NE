@@ -33,6 +33,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 	_addX(default_links, 'google-map', 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
 	_addX(default_links, 'whatsapp', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
+	_addX(default_links, 'whatsapp-enquire', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20would%20like%20to%20enquire%20about%20home%20appliances.'); 
 	_addX(default_links, 'whatsapp-offer', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'); 
 	_addX(default_links, 'email', 'mailto:testing@nitinenterprises.in'); 
 
@@ -51,6 +52,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
     HTB.push({key:'a[href="#visit-store"]', 	type:'H', 	lookupKey:''}); 
     HTB.push({key:'a[href="#whatsapp"]', 		type:'L', 	lookupKey:''}); 
     HTB.push({key:'a[href="#whatsapp-offer"]', 	type:'L', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#whatsapp-enquire"]', 	type:'L', 	lookupKey:''}); 
     HTB.push({key:'a[href="#google-map"]', 		type:'L', 	lookupKey:''}); 
 }
 
