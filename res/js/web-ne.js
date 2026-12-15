@@ -56,8 +56,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 /*
 
-	way-1:  document.addEventListener("click", function (event) {open_HashLinks_V2(event);});
-	way-2:  document.addEventListener("click", open_HashLinks_V2);
+	way-implement: document.addEventListener("click", function (event) {open_HashLinks_V2(event);});
 */
 function open_HashLinks_V2(event){
 	console.log(' -- open_HashLinks_V2() called...');
