@@ -53,10 +53,15 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
     HTB.push({key:'a[href="#google-map"]', 		type:'L', lookupKey:''}); 
 }
 
-function open_HashLinks_V2(event){
-  // चेक करें कि क्लिक किया गया एलिमेंट या उसका पैरेंट '#vegetablestore' लिंक है या नहीं
-  let link = event.target.closest('a[href="#visit-store"]'); 
 
+/*
+
+	way-1:  document.addEventListener("click", function (event) {open_HashLinks_V2(event);});
+	way-2:  document.addEventListener("click", open_HashLinks_V2);
+*/
+function open_HashLinks_V2(event){
+	console.log(' -- open_HashLinks_V2() called...');
+	
 	let link = null; // target found link
 	default_HashTagBindings.forEach(P=>{
 		if(link===null && P){
