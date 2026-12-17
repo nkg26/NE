@@ -85,7 +85,8 @@ function open_HashLinks_V2(event){
 function autoAddP_InList(PList, KEY1, VAL1, KEY2, VAL2){
 	let P = findP(PList, KEY1, VAL1);
 	if(!P){
-		P = {KEY1:VAL1}; // not exist.. create new..
+		P = {}; // not exist.. create new..
+		P[KEY1]=VAL1;
 		PList.push(P);
 	}
 	P[KEY2] = VAL2;// inser new data..
