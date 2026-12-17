@@ -46,7 +46,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 	autoAddP_InList(MASTER, 'name', 'show-ref', 	'', ''); 
 	autoAddP_InList(MASTER, 'name', 'show-ac', 		'', ''); 
 		
-	console.log('MASTER = ', MASTER);
+	//console.log('MASTER = ', MASTER);
 }
 
 
@@ -55,8 +55,8 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 	way-implement: document.addEventListener("click", function (event) {open_HashLinks_V2(event);});
 */
 function open_HashLinks_V2(event){
-	console.log(' -- open_HashLinks_V2() called...');
-	console.log(' -- event', event);
+	//console.log(' -- open_HashLinks_V2() called...');
+	//console.log(' -- event', event);
 	
 	let link = null; // target found link
 	
@@ -72,7 +72,7 @@ function open_HashLinks_V2(event){
 		}
 	});
 	
-  if(link) {openPage(link); return;}
+	if(link) {openPage(link); return;}
 	console.log('no action found for = ', event.srcElement);
 
     //alert(event.target);
