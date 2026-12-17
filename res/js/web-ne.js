@@ -14,39 +14,84 @@ const default_master_links=[];
 function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 {
-	let MASTER = default_master_links;
-
 	let root = 'https://nkg26.github.io/NE';
-
-	autoAddP_InList(MASTER, 'name', 'follow', 			'html-file', root+'/res/html/connect.html'); 
-	autoAddP_InList(MASTER, 'name', 'connect', 			'html-file', root+'/res/html/connect.html'); 
-	autoAddP_InList(MASTER, 'name', 'connect-qr', 		'html-file', root+'/res/html/connect.html'); 
-	
-	autoAddP_InList(MASTER, 'name', 'customer-care', 	'html-file', root+'/res/html/customer-care.html'); 
-	autoAddP_InList(MASTER, 'name', 'finance', 			'html-file', root+'/res/html/finance.html'); 
-	autoAddP_InList(MASTER, 'name', 'home', 			'html-file', root); 
-	autoAddP_InList(MASTER, 'name', 'home-page', 		'html-file', root+'/homePage/home-page.html'); 
-	autoAddP_InList(MASTER, 'name', 'welcome-page', 	'html-file', root+'/homePage/home-page.html'); 
-	autoAddP_InList(MASTER, 'name', 'webp', 			'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
-	
-	autoAddP_InList(MASTER, 'name', 'ifb-planogram', 	'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
-	autoAddP_InList(MASTER, 'name', 'planogram', 		'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
-	autoAddP_InList(MASTER, 'name', 'header', 			'html-file', root+'/resources/header.html'); 
-	autoAddP_InList(MASTER, 'name', 'footer', 			'html-file', root+'/resources/footer.html'); 
-	
-	autoAddP_InList(MASTER, 'name', 'google-map', 		'link', 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
-	autoAddP_InList(MASTER, 'name', 'whatsapp', 		'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
-	autoAddP_InList(MASTER, 'name', 'whatsapp-enquire', 'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20would%20like%20to%20enquire%20about%20home%20appliances.'); 
-	autoAddP_InList(MASTER, 'name', 'whatsapp-offer', 	'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'); 
-	autoAddP_InList(MASTER, 'name', 'email', 			'link', 'mailto:testing@nitinenterprises.in'); 
-	
-	autoAddP_InList(MASTER, 'name', 'about-us', 	'', ''); 
-	autoAddP_InList(MASTER, 'name', 'categories', 	'', ''); 
-	autoAddP_InList(MASTER, 'name', 'show-wm', 		'', ''); 
-	autoAddP_InList(MASTER, 'name', 'show-ka', 		'', ''); 
-	autoAddP_InList(MASTER, 'name', 'show-ref', 	'', ''); 
-	autoAddP_InList(MASTER, 'name', 'show-ac', 		'', ''); 
+	let html_list = [
+		{uid: 'follow', 			html_file: root+'/res/html/connect.html'); 
+		{uid: 'connect', 			html_file: root+'/res/html/connect.html'); 
+		{uid: 'connect-qr', 		html_file: root+'/res/html/connect.html'); 
 		
+		{uid: 'customer-care', 		html_file: root+'/res/html/customer-care.html'); 
+		{uid: 'finance', 			html_file: root+'/res/html/finance.html'); 
+		{uid: 'home', 				html_file: root); 
+		{uid: 'home-page', 			html_file: root+'/homePage/home-page.html'); 
+		{uid: 'welcome-page', 		html_file: root+'/homePage/home-page.html'); 
+		{uid: 'webp', 				html_file: 'https://nkg26.github.io/ifb/webp.html'); 
+		
+		{uid: 'ifb-planogram', 		html_file: 'https://nkg26.github.io/ifb/webp.html'); 
+		{uid: 'planogram', 			html_file: 'https://nkg26.github.io/ifb/webp.html'); 
+		{uid: 'header', 			html_file: root+'/resources/header.html'); 
+		{uid: 'footer', 			html_file: root+'/resources/footer.html'); 
+
+		{uid: 'google-map', 		link: 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
+		{uid: 'whatsapp', 			link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
+		{uid: 'whatsapp-enquire', 	link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20would%20like%20to%20enquire%20about%20home%20appliances.'); 
+		{uid: 'whatsapp-offer', 	link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'); 
+		{uid: 'email', 				link: 'mailto:testing@nitinenterprises.in'); 
+		
+		{uid: 'about-us'); 
+		{uid: 'categories'); 
+		{uid: 'show-wm'); 
+		{uid: 'show-ka'); 
+		{uid: 'show-ref'); 
+		{uid: 'show-ac'); 
+	];
+
+
+		 // master object me hum pura data copy krenge 
+	let MASTER = default_master_links;
+	 html_list.forEach(P=>{
+		 if(P && P['uid']){
+			 let existP = findP(MASTER, 'uid', P['uid']);
+			 if(existP){
+				 if(P['html_file']) existP['html_file']=P['html_file'];
+				 else if(P['link']) existP['link']=P['link'];
+			 } else {
+				 existP = {...P}; // copy
+				 MASTER.push(existP);
+			 }			 
+		 }			 
+	 });
+		 
+/*
+	autoAddP_InList(MASTER, 'uid', 'follow', 			'html-file', root+'/res/html/connect.html'); 
+	autoAddP_InList(MASTER, 'uid', 'connect', 			'html-file', root+'/res/html/connect.html'); 
+	autoAddP_InList(MASTER, 'uid', 'connect-qr', 		'html-file', root+'/res/html/connect.html'); 
+	
+	autoAddP_InList(MASTER, 'uid', 'customer-care', 	'html-file', root+'/res/html/customer-care.html'); 
+	autoAddP_InList(MASTER, 'uid', 'finance', 			'html-file', root+'/res/html/finance.html'); 
+	autoAddP_InList(MASTER, 'uid', 'home', 			'html-file', root); 
+	autoAddP_InList(MASTER, 'uid', 'home-page', 		'html-file', root+'/homePage/home-page.html'); 
+	autoAddP_InList(MASTER, 'uid', 'welcome-page', 	'html-file', root+'/homePage/home-page.html'); 
+	autoAddP_InList(MASTER, 'uid', 'webp', 			'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
+	
+	autoAddP_InList(MASTER, 'uid', 'ifb-planogram', 	'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
+	autoAddP_InList(MASTER, 'uid', 'planogram', 		'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
+	autoAddP_InList(MASTER, 'uid', 'header', 			'html-file', root+'/resources/header.html'); 
+	autoAddP_InList(MASTER, 'uid', 'footer', 			'html-file', root+'/resources/footer.html'); 
+	
+	autoAddP_InList(MASTER, 'uid', 'google-map', 		'link', 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
+	autoAddP_InList(MASTER, 'uid', 'whatsapp', 		'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
+	autoAddP_InList(MASTER, 'uid', 'whatsapp-enquire', 'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20would%20like%20to%20enquire%20about%20home%20appliances.'); 
+	autoAddP_InList(MASTER, 'uid', 'whatsapp-offer', 	'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'); 
+	autoAddP_InList(MASTER, 'uid', 'email', 			'link', 'mailto:testing@nitinenterprises.in'); 
+	
+	autoAddP_InList(MASTER, 'uid', 'about-us', 	'', ''); 
+	autoAddP_InList(MASTER, 'uid', 'categories', 	'', ''); 
+	autoAddP_InList(MASTER, 'uid', 'show-wm', 		'', ''); 
+	autoAddP_InList(MASTER, 'uid', 'show-ka', 		'', ''); 
+	autoAddP_InList(MASTER, 'uid', 'show-ref', 	'', ''); 
+	autoAddP_InList(MASTER, 'uid', 'show-ac', 		'', ''); 
+*/		
 	//console.log('MASTER = ', MASTER);
 }
 
@@ -81,9 +126,9 @@ function open_HashLinks_V2_old(event){
     // यदि आप डिफ़ॉल्ट जंप रोककर खुद स्क्रिप्ट से हैंडल करना चाहते हैं:
     //event.preventDefault();
 }
-
+// this used in homepage.html
 function open_HashLinks_V2(event){
-	openLink_V2(event, 'name');
+	openLink_V2(event, 'uid');
 }
 
 function openLink_V2(event, propKey='uid'){
