@@ -16,27 +16,37 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 {
 	let root = 'https://nkg26.github.io/NE';
 	let html_list = [
-		{uid: 'follow', 			html_file: root+'/res/html/connect.html'); 
-		{uid: 'connect', 			html_file: root+'/res/html/connect.html'); 
-		{uid: 'connect-qr', 		html_file: root+'/res/html/connect.html'); 
+		{uid: 'follow', 			html_file: root+'/res/html/connect.html', display_name:"Connect-QR"); 
+		{uid: 'connect', 			html_file: root+'/res/html/connect.html', display_name:"Connect-QR"); 
+		{uid: 'connect-qr', 		html_file: root+'/res/html/connect.html', display_name:"Connect-QR"); 
 		
-		{uid: 'customer-care', 		html_file: root+'/res/html/customer-care.html'); 
+		{uid: 'customer-care', 		html_file: root+'/res/html/customer-care.html', display_name:"Customer Care"); 
 		{uid: 'finance', 			html_file: root+'/res/html/finance.html'); 
 		{uid: 'home', 				html_file: root); 
 		{uid: 'home-page', 			html_file: root+'/homePage/home-page.html'); 
 		{uid: 'welcome-page', 		html_file: root+'/homePage/home-page.html'); 
-		{uid: 'webp', 				html_file: 'https://nkg26.github.io/ifb/webp.html'); 
-		
-		{uid: 'ifb-planogram', 		html_file: 'https://nkg26.github.io/ifb/webp.html'); 
-		{uid: 'planogram', 			html_file: 'https://nkg26.github.io/ifb/webp.html'); 
 		{uid: 'header', 			html_file: root+'/resources/header.html'); 
-		{uid: 'footer', 			html_file: root+'/resources/footer.html'); 
+		{uid: 'footer', 			html_file: root+'/resources/footer.html');
+		 
+		{uid: 'webp', 				html_file: 'https://nkg26.github.io/ifb/webp.html', display_name:"IFB - Planogram"); 
+		{uid: 'ifb-planogram', 		html_file: 'https://nkg26.github.io/ifb/webp.html', display_name:"IFB - Planogram"); 
+		{uid: 'planogram', 			html_file: 'https://nkg26.github.io/ifb/webp.html', display_name:"IFB - Planogram"); 
 
 		{uid: 'google-map', 		link: 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
 		{uid: 'whatsapp', 			link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
 		{uid: 'whatsapp-enquire', 	link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20would%20like%20to%20enquire%20about%20home%20appliances.'); 
 		{uid: 'whatsapp-offer', 	link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'); 
 		{uid: 'email', 				link: 'mailto:testing@nitinenterprises.in'); 
+
+
+		{uid: 'git-ifb', 			html_file: 'https://nkg26.github.io/ifb', display_name:"Git-IFB"); 
+		{uid: 'git-ne', 			html_file: 'https://nkg26.github.io/NE'	, display_name:"Git-NE"); 
+		 
+		{uid: 'dealer-portal', 	link:"https://dealerportal.ifbsupport.com", display_name:"Dealer Portal IFB - 1044820"},
+		{uid: 'ifb.com', 		link:"https://www.ifbappliances.com", display_name:"IFB.com"},
+		{uid: 'flipkart.com', 	link:"https://www.flipkart.com", display_name:"flipkart.com"},
+		{uid: 'amazon.in', 		link:"https://www.amazon.in", display_name:"amazon.in"},
+		 
 		
 		{uid: 'about-us'); 
 		{uid: 'categories'); 
