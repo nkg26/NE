@@ -40,7 +40,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 
 		{uid: 'git-ifb', 			html_file: 'https://nkg26.github.io/ifb', display_name:"Git-IFB"); 
-		{uid: 'git-ne', 			html_file: 'https://nkg26.github.io/NE'	, display_name:"Git-NE"); 
+		{uid: 'git-ne', 			html_file: 'https://nkg26.github.io/NE',  display_name:"Git-NE"); 
 		 
 		{uid: 'dealer-portal', 	link:"https://dealerportal.ifbsupport.com", display_name:"Dealer Portal IFB - 1044820"},
 		{uid: 'ifb.com', 		link:"https://www.ifbappliances.com", display_name:"IFB.com"},
@@ -59,12 +59,15 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 		 // master object me hum pura data copy krenge 
 	let MASTER = default_master_links;
-	 html_list.forEach(P=>{
+	 html_list.forEach(P=>{ // this is new p object...
 		 if(P && P['uid']){
 			 let existP = findP(MASTER, 'uid', P['uid']);
 			 if(existP){
-				 if(P['html_file']) existP['html_file']=P['html_file'];
-				 else if(P['link']) existP['link']=P['link'];
+				 // update old data with new P data...
+				 if(P['html_file']) 	existP['html_file']=P['html_file'];
+				 if(P['link']) 			existP['link']=P['link'];
+				 if(P['display_name']) 	existP['display_name']=P['display_name'];
+				 
 			 } else {
 				 existP = {...P}; // copy
 				 MASTER.push(existP);
