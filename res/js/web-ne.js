@@ -19,6 +19,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 	let root = 'https://nkg26.github.io/NE';
 	let list = default_htmls;
 
+	_addX(list, 'follow.html', root+'/connect.html'); 
 	_addX(list, 'finance.html', root+'/res/html/finance.html'); 
 	_addX(list, 'home-page', root+'/homePage/home-page.html'); 
 	_addX(list, 'finance.html', root + 'res/html/finance.html');
@@ -38,6 +39,11 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 	let HTB = default_HashTagBindings; // h=html, L=link
 	
+    HTB.push({key:'a[href="#whatsapp"]', 			type:'L', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#whatsapp-offer"]', 		type:'L', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#whatsapp-enquire"]', 	type:'L', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#google-map"]', 			type:'L', 	lookupKey:''}); 
+
 	HTB.push({key:'a[href="#show-wm"]', 		type:'', 	lookupKey:'wm.html'}); 
     HTB.push({key:'a[href="#show-ka"]', 		type:'', 	lookupKey:'ka.html'}); 
     HTB.push({key:'a[href="#show-ref"]', 		type:'', 	lookupKey:'ref.html'});
@@ -49,11 +55,8 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
     HTB.push({key:'a[href="#contact-us"]', 		type:'', 	lookupKey:''}); 
     HTB.push({key:'a[href="#categories"]', 		type:'H', 	lookupKey:''}); 
     HTB.push({key:'a[href="#visit-store"]', 	type:'H', 	lookupKey:''}); 
-    HTB.push({key:'a[href="#whatsapp"]', 		type:'L', 	lookupKey:''}); 
-    HTB.push({key:'a[href="#whatsapp-offer"]', 	type:'L', 	lookupKey:''}); 
-    HTB.push({key:'a[href="#whatsapp-enquire"]', 	type:'L', 	lookupKey:''}); 
-    HTB.push({key:'a[href="#google-map"]', 		type:'L', 	lookupKey:''}); 
     HTB.push({key:'a[href="#connect-qr"]', 		type:'H', 	lookupKey:'connect.html'}); 
+    HTB.push({key:'a[href="#follow"]', 			type:'H', 	lookupKey:'follow.html'}); 
 
 	HTB.forEach(P=>{
 		if(P){
