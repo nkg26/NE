@@ -18,10 +18,11 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 	let root = 'https://nkg26.github.io/NE';
 
-	autoAddP_InList(MASTER, 'name', 'follow', 			'html-file', root+'/connect.html'); 
-	autoAddP_InList(MASTER, 'name', 'connect', 			'html-file', root+'/connect.html'); 
-	autoAddP_InList(MASTER, 'name', 'connect-qr', 		'html-file', root+'/connect.html'); 
+	autoAddP_InList(MASTER, 'name', 'follow', 			'html-file', root+'/res/html/connect.html'); 
+	autoAddP_InList(MASTER, 'name', 'connect', 			'html-file', root+'/res/html/connect.html'); 
+	autoAddP_InList(MASTER, 'name', 'connect-qr', 		'html-file', root+'/res/html/connect.html'); 
 	
+	autoAddP_InList(MASTER, 'name', 'customer-care', 	'html-file', root+'/res/html/customer-care.html'); 
 	autoAddP_InList(MASTER, 'name', 'finance', 			'html-file', root+'/res/html/finance.html'); 
 	autoAddP_InList(MASTER, 'name', 'home', 			'html-file', root); 
 	autoAddP_InList(MASTER, 'name', 'home-page', 		'html-file', root+'/homePage/home-page.html'); 
