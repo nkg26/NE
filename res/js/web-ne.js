@@ -18,32 +18,32 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 	let root = 'https://nkg26.github.io/NE';
 
-	autoAddP_InList(MASTER, 'name', 'follow', 				'html-file', root+'/connect.html'); 
+	autoAddP_InList(MASTER, 'name', 'follow', 			'html-file', root+'/connect.html'); 
 	autoAddP_InList(MASTER, 'name', 'connect', 			'html-file', root+'/connect.html'); 
 	autoAddP_InList(MASTER, 'name', 'connect-qr', 		'html-file', root+'/connect.html'); 
 	
-	autoAddP_InList(MASTER, 'name', 'finance', 				'html-file', root+'/res/html/finance.html'); 
-	autoAddP_InList(MASTER, 'name', 'home', 				'html-file', root); 
+	autoAddP_InList(MASTER, 'name', 'finance', 			'html-file', root+'/res/html/finance.html'); 
+	autoAddP_InList(MASTER, 'name', 'home', 			'html-file', root); 
 	autoAddP_InList(MASTER, 'name', 'home-page', 		'html-file', root+'/homePage/home-page.html'); 
 	autoAddP_InList(MASTER, 'name', 'welcome-page', 	'html-file', root+'/homePage/home-page.html'); 
-	autoAddP_InList(MASTER, 'name', 'webp', 				'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
+	autoAddP_InList(MASTER, 'name', 'webp', 			'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
 	
 	autoAddP_InList(MASTER, 'name', 'ifb-planogram', 	'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
 	autoAddP_InList(MASTER, 'name', 'planogram', 		'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
-	autoAddP_InList(MASTER, 'name', 'header', 				'html-file', root+'/resources/header.html'); 
-	autoAddP_InList(MASTER, 'name', 'footer', 				'html-file', root+'/resources/footer.html'); 
+	autoAddP_InList(MASTER, 'name', 'header', 			'html-file', root+'/resources/header.html'); 
+	autoAddP_InList(MASTER, 'name', 'footer', 			'html-file', root+'/resources/footer.html'); 
 	
-	autoAddP_InList(MASTER, 'name', 'google-map', 				'link', 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
-	autoAddP_InList(MASTER, 'name', 'whatsapp', 					'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
-	autoAddP_InList(MASTER, 'name', 'whatsapp-enquire', 	'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20would%20like%20to%20enquire%20about%20home%20appliances.'); 
-	autoAddP_InList(MASTER, 'name', 'whatsapp-offer', 		'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'); 
-	autoAddP_InList(MASTER, 'name', 'email', 						'link', 'mailto:testing@nitinenterprises.in'); 
+	autoAddP_InList(MASTER, 'name', 'google-map', 		'link', 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
+	autoAddP_InList(MASTER, 'name', 'whatsapp', 		'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
+	autoAddP_InList(MASTER, 'name', 'whatsapp-enquire', 'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20would%20like%20to%20enquire%20about%20home%20appliances.'); 
+	autoAddP_InList(MASTER, 'name', 'whatsapp-offer', 	'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'); 
+	autoAddP_InList(MASTER, 'name', 'email', 			'link', 'mailto:testing@nitinenterprises.in'); 
 	
-	autoAddP_InList(MASTER, 'name', 'about-us', 		'', ''); 
+	autoAddP_InList(MASTER, 'name', 'about-us', 	'', ''); 
 	autoAddP_InList(MASTER, 'name', 'categories', 	'', ''); 
 	autoAddP_InList(MASTER, 'name', 'show-wm', 		'', ''); 
 	autoAddP_InList(MASTER, 'name', 'show-ka', 		'', ''); 
-	autoAddP_InList(MASTER, 'name', 'show-ref', 		'', ''); 
+	autoAddP_InList(MASTER, 'name', 'show-ref', 	'', ''); 
 	autoAddP_InList(MASTER, 'name', 'show-ac', 		'', ''); 
 		
 	console.log('MASTER = ', MASTER);
