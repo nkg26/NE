@@ -66,9 +66,10 @@ function open_HashLinks_V2(event){
 			let hashTag = `a[href="#${P.name}"]`;
 		    let tagFound = event.target.closest(hashTag);
 			if(tagFound){
-				if(P['link']) link = P['link'];
+				if(P['url']) link = P['url'];
+				else if(P['link']) link = P['link'];
 				else if(P['html-file']) link = P['html-file'];
-				else console.log(' no any link found..', P);
+				else console.log(' no any link found..', P); 
 			}
 		}
 	});
