@@ -1,8 +1,17 @@
+/*
+	if, P = {key:'abc', type:'sdf', lookupKey:'qwe'}
+	//let copy = { ...P }; // single layer copy most comman [Sabse Aasan - Spread Operator]
+	//let deepCopy = structuredClone(P); // all layeres copied..
+	// let newObj = { ...P, key: 'new value...' }; // Copy Karke Ek Value Badal Ke Naya Banana
+
+*/
+
 /* thi should be main file for js*/
 
 const default_htmls=[];
 const default_links=[];
 const default_HashTagBindings=[];
+const default_HashP=[];
 
 function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
@@ -13,23 +22,13 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 	_addX(list, 'finance.html', root+'/res/html/finance.html'); 
 	_addX(list, 'home-page', root+'/homePage/home-page.html'); 
 	_addX(list, 'finance.html', root + 'res/html/finance.html');
-	
+	_addX(list, 'connect.html', root + 'connect.html');
     _addX(list, 'webp.html','https://nkg26.github.io/ifb/webp.html'); 
 	_addX(list, 'ifb-planogram.html', 'https://nkg26.github.io/ifb/webp.html'); 
 	_addX(list, 'planogram.html', 'https://nkg26.github.io/ifb/webp.html'); 
-	
 	_addX(list, 'welcome-page', root+'/welcome.html'); 
 	_addX(list, 'header.html', root+'/resources/header.html'); 
 	_addX(list, 'footer.html', root+'/resources/footer.html'); 
-
-	/*
-	_addX(list, 'location.html', root+'/resources/location-ne.html'); 
-	_addX(list, 'contact.html', root+'/resources/contact-us.html'); 
-	_addX(list, 'ac.html', '#'); 
-	_addX(list, 'wm.html', '#'); 
-	_addX(list, 'ref.html', '#'); 
-    _addX(list, 'ka.html', '#'); 
-*/
 
 	_addX(default_links, 'google-map', 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
 	_addX(default_links, 'whatsapp', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
@@ -37,8 +36,8 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 	_addX(default_links, 'whatsapp-offer', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'); 
 	_addX(default_links, 'email', 'mailto:testing@nitinenterprises.in'); 
 
-
 	let HTB = default_HashTagBindings; // h=html, L=link
+	
 	HTB.push({key:'a[href="#show-wm"]', 		type:'', 	lookupKey:'wm.html'}); 
     HTB.push({key:'a[href="#show-ka"]', 		type:'', 	lookupKey:'ka.html'}); 
     HTB.push({key:'a[href="#show-ref"]', 		type:'', 	lookupKey:'ref.html'});
@@ -54,6 +53,21 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
     HTB.push({key:'a[href="#whatsapp-offer"]', 	type:'L', 	lookupKey:''}); 
     HTB.push({key:'a[href="#whatsapp-enquire"]', 	type:'L', 	lookupKey:''}); 
     HTB.push({key:'a[href="#google-map"]', 		type:'L', 	lookupKey:''}); 
+    HTB.push({key:'a[href="#connect-qr"]', 		type:'H', 	lookupKey:'connect.html'}); 
+
+	HTB.forEach(P=>{
+		if(P){
+			try{
+				let KEY = P.key;
+				KEY = KEY.replace('a[href=','');
+				KEY = KEY.substring(1,KEY.length-2);
+				let newObj = { ...P, key: KEY}; // Copy Karke Ek Value Badal Ke Naya Banana
+				default_HashP.push(newObj);
+			} catch(e){console.error(e);}
+		}
+	});
+
+	
 }
 
 
