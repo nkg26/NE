@@ -55,7 +55,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 	way-implement: document.addEventListener("click", function (event) {open_HashLinks_V2(event);});
 */
-function open_HashLinks_V2(event){
+function open_HashLinks_V2_old(event){
 	//console.log(' -- open_HashLinks_V2() called...');
 	//console.log(' -- event', event);
 	
@@ -82,28 +82,31 @@ function open_HashLinks_V2(event){
     //event.preventDefault();
 }
 
+function open_HashLinks_V2(event){
+	openLink_V2(event, 'name');
+}
 
 function openLink_V2(event, propKey='uid'){
 	//console.log(' -- openLink_V2() called...');
 	//console.log(' -- event = ', event);
 	//console.log(' -- propKey = ', propKey);
 	
-	let link = null; // target found link
+	let finalLink = null; // target found link
 	
 	default_master_links.forEach(P=>{
-		if(link===null && P){
+		if(finalLink===null && P){
 			let hashTag = `a[href="#${P[propKey]}"]`;
 		    let tagFound = event.target.closest(hashTag);
 			if(tagFound){
-				if(P['url']) link = P['url'];
-				else if(P['link']) link = P['link'];
-				else if(P['html-file']) link = P['html-file'];
+				if(P['url']) finalLink = P['url'];
+				else if(P['link']) finalLink = P['link'];
+				else if(P['html-file']) finalLink = P['html-file'];
 				else console.log(' no any link found..', P); 
 			}
 		}
 	});
 	
-	if(link) {openPage(link); return;}
+	if(finalLink) {openPage(finalLink); return;}
 	console.log('no action found for = ', event.srcElement);
 
     //alert(event.target);
