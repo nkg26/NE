@@ -83,6 +83,50 @@ function open_HashLinks_V2(event){
 }
 
 
+function openLink_V2(event, propKey='uid'){
+	//console.log(' -- openLink_V2() called...');
+	//console.log(' -- event = ', event);
+	//console.log(' -- propKey = ', propKey);
+	
+	let link = null; // target found link
+	
+	default_master_links.forEach(P=>{
+		if(link===null && P){
+			let hashTag = `a[href="#${P[propKey]}"]`;
+		    let tagFound = event.target.closest(hashTag);
+			if(tagFound){
+				if(P['url']) link = P['url'];
+				else if(P['link']) link = P['link'];
+				else if(P['html-file']) link = P['html-file'];
+				else console.log(' no any link found..', P); 
+			}
+		}
+	});
+	
+	if(link) {openPage(link); return;}
+	console.log('no action found for = ', event.srcElement);
+
+    //alert(event.target);
+    // यदि आप डिफ़ॉल्ट जंप रोककर खुद स्क्रिप्ट से हैंडल करना चाहते हैं:
+    //event.preventDefault();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function autoAddP_InList(PList, KEY1, VAL1, KEY2, VAL2){
 	let P = findP(PList, KEY1, VAL1);
