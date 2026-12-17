@@ -8,12 +8,12 @@
 			
 	let temp_TAB1 = [
 		// tid:'01' = daily use
-		{tid:'01', url:"https://dealerportal.ifbsupport.com", name:"Dealer Portal IFB - 1044820"},
+		{tid:'01', ref_uid: 'dealer-portal'},
 		{tid:'01', url:REPO_NE + "/tmp/naveen.html", name:"CSR"},
 		{tid:'01', url:REPO_IFB + "/res/ne.html", name:"ifb Repo html"},
 	
 		// tid:'02' = nitin ent  
-		{tid:'02', url:REPO_NE, name:"Home Page - NE"},
+		{tid:'02', ref_uid: 'home', name:"Home Page - NE"},
 		{tid:'02', url:REPO_NE + "/resources/pvt-all-qr.html", name:"Payment QR"},
 		{tid:'02', url:REPO_NE + "/connect.html", name:"Social Connect"},
 		{tid:'02', url:REPO_NE + "/resources/bajaj-finanace.html", name:"Bajaj Finance"},
@@ -26,12 +26,12 @@
 		{tid:'03', url:"https://www.flipkart.com", name:"flipkart.com"},
 		{tid:'03', url:"https://www.amazon.in", name:"amazon.in"},
 		
-		// tid:'04' = ifb-ne
+/*		// tid:'04' = ifb-ne
 		{tid:'04', url:REPO_IFB + "", name:"GIT-IFB"},
 		{tid:'04', url:REPO_IFB + "/webp.html", name:"IFB-Planogram(webp)"},
 		{tid:'04', url:REPO_IFB + "/see3.html", name:"Table View (Sheets)"},
 		{tid:'04', url:REPO_IFB + "/res/sapcodes/sap.html", name:"AI SAP - 261111"},
-		
+*/		
 		// tid:'05' = google form/drive
 		{tid:'05', url:"https://forms.gle/6dQ2ZrhGcTyeewcSA", name:"Daily G-Form 2611"},
 		{tid:'05', url:"https://docs.google.com/spreadsheets/d/12eDPew8w6gOywSvrUd6RPuxP_vg7c-wRLrKHVPX5u78", name:"Google-IMG Pruchase"},
