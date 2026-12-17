@@ -96,6 +96,8 @@ function open_HashLinks_V2(event){
 	});
 	
   if(link) {openPage(link); return;}
+	console.log('no action found for = ', event.srcElement);
+
     //alert(event.target);
     // यदि आप डिफ़ॉल्ट जंप रोककर खुद स्क्रिप्ट से हैंडल करना चाहते हैं:
     //event.preventDefault();
