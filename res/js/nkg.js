@@ -39,13 +39,13 @@
 		{tid:'05', url:"https://sites.google.com/view/nitin-enterprises", name:"G-Website- NE"},
 	
 		{
-			tid_list:'01,02,03,04,05',
+			temp_header:'headers',
 			names: [
-				{tid:'01', display_name:'Daily Use'},
-				{tid:'02', display_name:'Website - Nitin Enterprises'},
-				{tid:'04', display_name:'NE-IFB'},
-				{tid:'03', display_name:'Online'},
-				{tid:'05', display_name:'Google'}
+				{tid:'01', header_name:'Daily Use'},
+				{tid:'02', header_name:'Website - Nitin Enterprises'},
+				{tid:'04', header_name:'NE-IFB'},
+				{tid:'03', header_name:'Online'},
+				{tid:'05', header_name:'Google'}
 			  ]
 		},
 	];
@@ -53,23 +53,20 @@
 	/* insert uid in each p and add into master list*/
 	let uid=0;
 	temp_TAB1.forEach(P=>{
-		if(P && P['tid']){
-			MASTER.push(P);
-			P['display-text'] = P['name'];
-			P['name'] = "uid_"+ ++uid;
+		if(P && P['temp_header']){
+			MASTER.push(P); //add temp for generate blocks...
+		}else if(P && P['tid']){
+			let copy = { ...P };
+			MASTER.push(copy);
+			copy['uid'] = "uid_"+ ++uid;
+			copy['display-text'] = P['name'];
 		}
 	});
 
 	/* new we create ui*/
-	let HEADERS = [
-				{tid:'01', header_name:'Daily Use'},
-				{tid:'02', header_name:'Website - Nitin Enterprises'},
-				{tid:'04', header_name:'NE-IFB'},
-				{tid:'03', header_name:'Online'},
-				{tid:'05', header_name:'Google'}
-			  ];
 	var html = '';
-	HEADERS.forEach(P1=>{
+	let tempP1 = findP(MASTER, 'temp_header','headers');
+	tempP1.names.forEach(P1=>{
 		if(P1 && P1.tid){
 			html += '<div class="link-group">'; 
 			html += '<div class="link-header">'+ P1['header_name']+ '</div>';
