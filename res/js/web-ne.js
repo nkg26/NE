@@ -14,33 +14,37 @@ const default_master_links=[];
 function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 
 {
-	let root = 'https://nkg26.github.io/NE';
+	let REPO_NE = 'https://nkg26.github.io/NE';
 	let html_list = [
-		{uid: 'follow', 			html_file: root+'/res/html/connect.html', display_name:"Connect-QR"); 
-		{uid: 'connect', 			html_file: root+'/res/html/connect.html', display_name:"Connect-QR"); 
-		{uid: 'connect-qr', 		html_file: root+'/res/html/connect.html', display_name:"Connect-QR"); 
+		{uid: 'follow', 			html_file: REPO_NE+'/res/html/connect.html', display_name:"Connect-QR"}, 
+		{uid: 'connect', 			html_file: REPO_NE+'/res/html/connect.html', display_name:"Connect-QR"}, 
+		{uid: 'connect-qr', 		html_file: REPO_NE+'/res/html/connect.html', display_name:"Connect-QR"}, 
 		
-		{uid: 'customer-care', 		html_file: root+'/res/html/customer-care.html', display_name:"Customer Care"); 
-		{uid: 'finance', 			html_file: root+'/res/html/finance.html'); 
-		{uid: 'home', 				html_file: root); 
-		{uid: 'home-page', 			html_file: root+'/homePage/home-page.html'); 
-		{uid: 'welcome-page', 		html_file: root+'/homePage/home-page.html'); 
-		{uid: 'header', 			html_file: root+'/resources/header.html'); 
-		{uid: 'footer', 			html_file: root+'/resources/footer.html');
+		{uid: 'pay-qrs',			html_file: REPO_NE + "/resources/pvt-all-qr.html", display_name:"Payment QR"},
+		{uid: 'map', 				html_file: REPO_NE + "/resources/location-ne.html", display_name:"Google Location"},
+		{uid: 'contact-us', 		html_file: REPO_NE + "/resources/contact-us.html", display_name:"Contact Us"},
+
+		{uid: 'customer-care', 		html_file: REPO_NE+'/res/html/customer-care.html', display_name:"Customer Care"}, 
+		{uid: 'finance', 			html_file: REPO_NE+'/res/html/finance.html', display_name:"Finance"}, 
+		{uid: 'home', 				html_file: REPO_NE, display_name:"Home"}, 
+		{uid: 'home-page', 			html_file: REPO_NE+'/homePage/home-page.html', display_name:"Home"}, 
+		{uid: 'welcome-page', 		html_file: REPO_NE+'/homePage/home-page.html', display_name:"Home"}, 
+		{uid: 'header', 			html_file: REPO_NE+'/resources/header.html'}, 
+		{uid: 'footer', 			html_file: REPO_NE+'/resources/footer.html'},
 		 
-		{uid: 'webp', 				html_file: 'https://nkg26.github.io/ifb/webp.html', display_name:"IFB - Planogram"); 
-		{uid: 'ifb-planogram', 		html_file: 'https://nkg26.github.io/ifb/webp.html', display_name:"IFB - Planogram"); 
-		{uid: 'planogram', 			html_file: 'https://nkg26.github.io/ifb/webp.html', display_name:"IFB - Planogram"); 
+		{uid: 'webp', 				html_file: 'https://nkg26.github.io/ifb/webp.html', display_name:"IFB - Planogram"}, 
+		{uid: 'ifb-planogram', 		html_file: 'https://nkg26.github.io/ifb/webp.html', display_name:"IFB - Planogram"}, 
+		{uid: 'planogram', 			html_file: 'https://nkg26.github.io/ifb/webp.html', display_name:"IFB - Planogram"}, 
 
-		{uid: 'google-map', 		link: 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
-		{uid: 'whatsapp', 			link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
-		{uid: 'whatsapp-enquire', 	link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20would%20like%20to%20enquire%20about%20home%20appliances.'); 
-		{uid: 'whatsapp-offer', 	link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'); 
-		{uid: 'email', 				link: 'mailto:testing@nitinenterprises.in'); 
+		{uid: 'google-map', 		link: 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'}, 
+		{uid: 'whatsapp', 			link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'}, 
+		{uid: 'whatsapp-enquire', 	link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20would%20like%20to%20enquire%20about%20home%20appliances.'}, 
+		{uid: 'whatsapp-offer', 	link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'}, 
+		{uid: 'email', 				link: 'mailto:testing@nitinenterprises.in'}, 
 
 
-		{uid: 'git-ifb', 			html_file: 'https://nkg26.github.io/ifb', display_name:"Git-IFB"); 
-		{uid: 'git-ne', 			html_file: 'https://nkg26.github.io/NE',  display_name:"Git-NE"); 
+		{uid: 'git-ifb', 			html_file: 'https://nkg26.github.io/ifb', display_name:"Git-IFB"}, 
+		{uid: 'git-ne', 			html_file: 'https://nkg26.github.io/NE',  display_name:"Git-NE"}, 
 		 
 		{uid: 'dealer-portal', 	link:"https://dealerportal.ifbsupport.com", display_name:"Dealer Portal IFB - 1044820"},
 		{uid: 'ifb.com', 		link:"https://www.ifbappliances.com", display_name:"IFB.com"},
@@ -48,12 +52,12 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 		{uid: 'amazon.in', 		link:"https://www.amazon.in", display_name:"amazon.in"},
 		 
 		
-		{uid: 'about-us'); 
-		{uid: 'categories'); 
-		{uid: 'show-wm'); 
-		{uid: 'show-ka'); 
-		{uid: 'show-ref'); 
-		{uid: 'show-ac'); 
+		{uid: 'about-us'}, 
+		{uid: 'categories'}, 
+		{uid: 'show-wm'}, 
+		{uid: 'show-ka'}, 
+		{uid: 'show-ref'}, 
+		{uid: 'show-ac'}, 
 	];
 
 
@@ -76,21 +80,21 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 	 });
 		 
 /*
-	autoAddP_InList(MASTER, 'uid', 'follow', 			'html-file', root+'/res/html/connect.html'); 
-	autoAddP_InList(MASTER, 'uid', 'connect', 			'html-file', root+'/res/html/connect.html'); 
-	autoAddP_InList(MASTER, 'uid', 'connect-qr', 		'html-file', root+'/res/html/connect.html'); 
+	autoAddP_InList(MASTER, 'uid', 'follow', 			'html-file', REPO_NE+'/res/html/connect.html'); 
+	autoAddP_InList(MASTER, 'uid', 'connect', 			'html-file', REPO_NE+'/res/html/connect.html'); 
+	autoAddP_InList(MASTER, 'uid', 'connect-qr', 		'html-file', REPO_NE+'/res/html/connect.html'); 
 	
-	autoAddP_InList(MASTER, 'uid', 'customer-care', 	'html-file', root+'/res/html/customer-care.html'); 
-	autoAddP_InList(MASTER, 'uid', 'finance', 			'html-file', root+'/res/html/finance.html'); 
-	autoAddP_InList(MASTER, 'uid', 'home', 			'html-file', root); 
-	autoAddP_InList(MASTER, 'uid', 'home-page', 		'html-file', root+'/homePage/home-page.html'); 
-	autoAddP_InList(MASTER, 'uid', 'welcome-page', 	'html-file', root+'/homePage/home-page.html'); 
+	autoAddP_InList(MASTER, 'uid', 'customer-care', 	'html-file', REPO_NE+'/res/html/customer-care.html'); 
+	autoAddP_InList(MASTER, 'uid', 'finance', 			'html-file', REPO_NE+'/res/html/finance.html'); 
+	autoAddP_InList(MASTER, 'uid', 'home', 			'html-file', REPO_NE); 
+	autoAddP_InList(MASTER, 'uid', 'home-page', 		'html-file', REPO_NE+'/homePage/home-page.html'); 
+	autoAddP_InList(MASTER, 'uid', 'welcome-page', 	'html-file', REPO_NE+'/homePage/home-page.html'); 
 	autoAddP_InList(MASTER, 'uid', 'webp', 			'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
 	
 	autoAddP_InList(MASTER, 'uid', 'ifb-planogram', 	'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
 	autoAddP_InList(MASTER, 'uid', 'planogram', 		'html-file', 'https://nkg26.github.io/ifb/webp.html'); 
-	autoAddP_InList(MASTER, 'uid', 'header', 			'html-file', root+'/resources/header.html'); 
-	autoAddP_InList(MASTER, 'uid', 'footer', 			'html-file', root+'/resources/footer.html'); 
+	autoAddP_InList(MASTER, 'uid', 'header', 			'html-file', REPO_NE+'/resources/header.html'); 
+	autoAddP_InList(MASTER, 'uid', 'footer', 			'html-file', REPO_NE+'/resources/footer.html'); 
 	
 	autoAddP_InList(MASTER, 'uid', 'google-map', 		'link', 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'); 
 	autoAddP_InList(MASTER, 'uid', 'whatsapp', 		'link', 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'); 
