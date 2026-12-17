@@ -67,7 +67,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 		}
 	});
 
-	
+	console.log('default_HashP = ', default_HashP);
 }
 
 
