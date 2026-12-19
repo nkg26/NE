@@ -75,7 +75,7 @@ function showHide(ID){
 function newHtmlQR(P){ 
 	return `
 	<div class="qr"> 
-		<div class="text">open <a href="${P.link}">${P.name} </a> &nbsp; &nbsp;
+		<div class="text">open <a href="${P.link}" target="_blank">${P.name} </a> &nbsp; &nbsp;
 		<button  id='my-qr-btn-${P.id}' onclick="showHide('${P.id}')"> Show QR</button>
 		 </div>		 
 		<div id='my-qr-pane-${P.id}' class='hide'> <span id='${P.id}'> </span> </div>
