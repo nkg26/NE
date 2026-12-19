@@ -162,7 +162,7 @@ function openLink_V2(event, propKey='uid'){
 			if(tagFound){
 				if(P['url']) finalLink = P['url'];
 				else if(P['link']) finalLink = P['link'];
-				else if(P['html-file']) finalLink = P['html-file'];
+				else if(P['html_file']) finalLink = P['html_file'];
 				else console.log(' no any link found..', P); 
 			}
 		}
