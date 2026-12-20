@@ -54,10 +54,10 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 		
 		{uid: 'about-us'}, 
 		{uid: 'categories'}, 
-		{uid: 'show-wm'}, 
-		{uid: 'show-ka'}, 
-		{uid: 'show-ref'}, 
-		{uid: 'show-ac'}, 
+		{uid: 'show-wm' 	html_file: 'https://nkg26.github.io/ifb/res/html/webp_wm.html', display_name:""}, 
+		{uid: 'show-ka'		html_file: 'https://nkg26.github.io/ifb/res/html/webp_ka.html', display_name:""}, 
+		{uid: 'show-ref'	html_file: 'https://nkg26.github.io/ifb/res/html/webp_ref.html', display_name:""}, 
+		{uid: 'show-ac'		html_file: 'https://nkg26.github.io/ifb/res/html/webp_ac.html', display_name:""}, 
 	];
 
 
