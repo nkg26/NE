@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+
+<title>Nitin Enterprises | Connect</title>
+<meta name="description" content="Connect with Nitin Enterprises through our official links and QR codes.">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:#fff;
+}
+
+.container{
+ max-width:950px;
+ margin:auto;
+ padding:25px 16px;
+}
+
+header{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ margin-bottom:40px;
+}
+
+.logo{
+ width:55px;
+ height:55px;
+ border-radius:14px;
+ background:#e5a52c;
+ color:#101827;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+ font-weight:bold;
+}
+
+.brand{
+ font-size:20px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+.sub{
+ color:#aab8ca;
+ font-size:13px;
+ margin-top:5px;
+}
+
+.hero{
+ margin-bottom:30px;
+}
+
+.hero h1{
+ font-size:clamp(32px,6vw,48px);
+ margin:0 0 12px;
+}
+
+.hero p{
+ color:#aab8ca;
+ line-height:1.6;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:18px;
+}
+
+.card{
+ background:#fff;
+ color:#172033;
+ border-radius:16px;
+ padding:20px;
+ text-align:center;
+ transition:.2s;
+}
+
+.card:hover{
+ transform:translateY(-4px);
+ box-shadow:0 10px 30px #0005;
+}
+
+.card h3{
+ margin:5px 0 8px;
+}
+
+.card p{
+ color:#64748b;
+ font-size:13px;
+}
+
+.actions{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:15px;
+}
+
+button,.link-btn{
+ border:0;
+ border-radius:8px;
+ padding:10px 14px;
+ cursor:pointer;
+ font-size:13px;
+ font-weight:bold;
+ text-decoration:none;
+}
+
+.primary{
+ background:#172b48;
+ color:white;
+}
+
+.secondary{
+ background:#e9eef5;
+ color:#172b48;
+}
+
+.qr-pane{
+ margin-top:18px;
+ padding:12px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ display:none;
+}
+
+.qr-pane.show{display:block}
+
+.qr-pane canvas,
+.qr-pane img{
+ max-width:100%;
+ height:auto;
+}
+
+.qr-image{
+ min-height:10px;
+}
+
+footer{
+ text-align:center;
+ color:#aab8ca;
+ font-size:13px;
+ margin-top:45px;
+ padding:20px;
+ border-top:1px solid #344154;
+}
+
+.current-url{
+ margin-top:20px;
+ color:#aab8ca;
+ font-size:11px;
+ word-break:break-all;
+ text-align:center;
+}
+
+@media(max-width:480px){
+ .container{padding:20px 12px}
+ .grid{grid-template-columns:1fr}
+ .hero h1{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+ <div class="logo">NE</div>
+ <div>
+  <div class="brand">NITIN ENTERPRISES</div>
+  <div class="sub">Connect With Us</div>
+ </div>
+</header>
+
+<section class="hero">
+ <h1>Stay Connected.</h1>
+ <p>
+  Welcome to Nitin Enterprises.
+  Connect with us through our official links.
+  Scan the QR codes or open any link below.
+ </p>
+</section>
+
+<div class="grid" id="qr-box"></div>
+
+<div class="current-url" id="this-url"></div>
+
+<footer>
+ <strong>Nitin Enterprises</strong>
+ <p>Thank you for connecting with us!</p>
+</footer>
+
+</div>
+
+<script src="https://nkg26.github.io/libs/js/QRGenerator.js"></script>
+
+<script>
+const my_links=[
+ {
+  name:"Google Location",
+  description:"Find our business location",
+  link:"https://www.google.com/maps/place/Nitin+Enterprises/@28.513619,75.9460312,21z/data=!4m6!3m5!1s0x3912f1f0e7ead553:0x595360ffe3a49837!8m2!3d28.5136666!4d75.9459368!16s%2Fg%2F11mzc4ccmh"
+ },
+ {
+  name:"Instagram",
+  description:"Follow us on Instagram",
+  link:"https://www.instagram.com/nitin_enterprises_badhra"
+ },
+ {
+  name:"WhatsApp Channel",
+  description:"Join our WhatsApp channel",
+  link:"https://whatsapp.com/channel/0029VbCU0yOEAKWJbhKrAU0F"
+ },
+ {
+  name:"IFB Official Website",
+  description:"Visit IFB website",
+  link:"https://www.ifbappliances.com/"
+ },
+ {
+  name:"Home",
+  description:"Visit our homepage",
+  link:"https://nkg26.github.io/NE"
+ }
+];
+
+document.getElementById("this-url").textContent=
+ "Page URL: "+window.location.href;
+
+const qr=new QRGenerator({
+ size:300,
+ colorDark:"#172b48",
+ colorLight:"#ffffff"
+});
+
+const box=document.getElementById("qr-box");
+
+my_links.forEach((item,index)=>{
+
+ const id="qr-"+index;
+
+ const card=document.createElement("div");
+ card.className="card";
+
+ const heading=document.createElement("h3");
+ heading.textContent=item.name;
+
+ const description=document.createElement("p");
+ description.textContent=item.description;
+
+ const actions=document.createElement("div");
+ actions.className="actions";
+
+ const open=document.createElement("a");
+ open.href=item.link;
+ open.target="_blank";
+ open.rel="noopener noreferrer";
+ open.className="link-btn primary";
+ open.textContent="Open Link";
+
+ const toggle=document.createElement("button");
+ toggle.className="secondary";
+ toggle.textContent="Show QR";
+
+ const pane=document.createElement("div");
+ pane.className="qr-pane";
+
+ const qrContainer=document.createElement("div");
+ qrContainer.id=id;
+ qrContainer.className="qr-image";
+
+ const download=document.createElement("button");
+ download.className="primary";
+ download.textContent="Download QR";
+ download.style.marginTop="12px";
+
+ const copy=document.createElement("button");
+ copy.className="secondary";
+ copy.textContent="Copy Link";
+ copy.style.marginTop="12px";
+
+ actions.append(open,toggle);
+ pane.append(qrContainer,download,copy);
+ card.append(heading,description,actions,pane);
+ box.append(card);
+
+ let generated=false;
+
+ toggle.addEventListener("click",()=>{
+  if(!generated){
+   try{
+    qr.render("#"+id,item.link);
+    generated=true;
+   }catch(error){
+    alert("QR generation failed. Please try again.");
+    return;
+   }
+  }
+
+  const visible=pane.classList.toggle("show");
+  toggle.textContent=visible?"Hide QR":"Show QR";
+ });
+
+ download.addEventListener("click",()=>{
+  const image=qrContainer.querySelector("canvas, img");
+
+  if(!image){
+   alert("Please generate the QR code first.");
+   return;
+  }
+
+  const a=document.createElement("a");
+  a.download=item.name.replace(/[^a-z0-9]/gi,"-")+".png";
+
+  if(image.tagName==="CANVAS"){
+   a.href=image.toDataURL("image/png");
+  }else{
+   a.href=image.src;
+  }
+
+  a.click();
+ });
+
+ copy.addEventListener("click",async()=>{
+  try{
+   await navigator.clipboard.writeText(item.link);
+   copy.textContent="Copied!";
+   setTimeout(()=>copy.textContent="Copy Link",1500);
+  }catch(error){
+   alert("Copy failed. Please copy the link manually.");
+  }
+ });
+
+});
+</script>
+
+</body>
+</html>
