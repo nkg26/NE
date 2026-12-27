@@ -10,6 +10,8 @@
 <link   href0="https://nkg26.github.io/NE/pvt/tmp_pvtPage.css" rel="stylesheet">
 <script src0="https://nkg26.github.io/NE/pvt/tmp_pvtPage.js"></script>
 	
+<script src="https://nkg26.github.io/NE/res/js/web-ne.js"></script>
+	
 <link   href="pvt/tmp_pvtPage.css" rel="stylesheet">
 <script src="pvt/tmp_pvtPage.js"></script>
 <div id="dynamic">  </div>
@@ -92,7 +94,7 @@ function start123(){
 		//console.log(TAB);  // print all....
 
 		/* append uid... */
-		for(let i=0; i<TAB.length; i++){if(TAB[i]) TAB[i]['uid'] = "link-id-"+i;}
+		for(let i=0; i<TAB.length; i++){if(TAB[i] && !TAB[i]['uid']) TAB[i]['uid'] = "link-id-"+i;}
 
 		var html = '';
 		for(let i=0; i<temp_abc.length; i++){
