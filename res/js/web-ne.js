@@ -37,6 +37,35 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 		{uid: 'planogram', 			html_file: 'https://nkg26.github.io/ifb/webp.html', display_name:"IFB - Planogram"}, 
 
 		{uid: 'google-map', 		link: 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'}, 
+		
+		{
+			uid: 'instagram',
+			name:"Instagram",
+			description:"Follow us on Instagram",
+			link:"https://www.instagram.com/nitin_enterprises_badhra"
+		 },
+		 {
+			uid: 'youtube',
+			name:"Youtube Channel",
+			description:"Join our Youtube channel",
+			link:"https://www.youtube.com/@nitinenterprises1"
+		 },
+		
+		 {
+			uid: 'facebook',
+			name:"Facebook Page",
+			description:"Join our Facebook Page",
+			link:"https://www.facebook.com/61597893841085"
+		 },
+		
+		 {
+			uid: 'whatsapp-channel',
+			name:"WhatsApp Channel",
+			description:"Join our WhatsApp channel",
+			link:"https://whatsapp.com/channel/0029VbCU0yOEAKWJbhKrAU0F"
+		 },
+	
+		
 		{uid: 'whatsapp', 			link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises.'}, 
 		{uid: 'whatsapp-enquire', 	link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20would%20like%20to%20enquire%20about%20home%20appliances.'}, 
 		{uid: 'whatsapp-offer', 	link: 'https://wa.me/917056715458?text=Hello%20Nitin%20Enterprises,%20I%20want%20to%20know%20store%20offers.'}, 
@@ -47,7 +76,7 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 		{uid: 'git-ne', 			html_file: 'https://nkg26.github.io/NE',  display_name:"Git-NE"}, 
 		 
 		{uid: 'dealer-portal', 	link:"https://dealerportal.ifbsupport.com", display_name:"Dealer Portal IFB - 1044820"},
-		{uid: 'ifb.com', 		link:"https://www.ifbappliances.com", display_name:"IFB.com"},
+		{uid: 'ifb.com', 		link:"https://www.ifbappliances.com", display_name:"IFB.com"}, // IFB Official Website
 		{uid: 'flipkart.com', 	link:"https://www.flipkart.com", display_name:"flipkart.com"},
 		{uid: 'amazon.in', 		link:"https://www.amazon.in", display_name:"amazon.in"},
 		 
