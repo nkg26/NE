@@ -39,6 +39,13 @@ function _addX(LIST, NAME, LINK){ LIST.push({name:NAME, link:LINK});}
 		{uid: 'google-map', 		link: 'https://www.google.com/maps?q=Nitin+Enterprises+Dadri+Road+Badhra+127308'}, 
 		
 		{
+			uid: 'google-map-2',
+			name:"Google Location",
+			description:"Find our business location",
+			link:"https://www.google.com/maps/place/Nitin+Enterprises/@28.513619,75.9460312,21z/data=!4m6!3m5!1s0x3912f1f0e7ead553:0x595360ffe3a49837!8m2!3d28.5136666!4d75.9459368!16s%2Fg%2F11mzc4ccmh"
+		},	
+		
+		{
 			uid: 'instagram',
 			name:"Instagram",
 			description:"Follow us on Instagram",
