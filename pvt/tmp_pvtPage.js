@@ -58,6 +58,9 @@ setTimeout(includeHtmlContentAndStart, 500);
 	function openP(p){
 		let sel = document.getElementById("cb1").checked;
 		let url  = p.url;
+		/* below 2 codes came from web-ne.js*/
+		url = url ? url : p['link'];
+		url = url ? url : p['html_file'];
 
 		if(p['target']==='_this') sel=false;
 		if(p['target']==='_iframe') sel=true;
