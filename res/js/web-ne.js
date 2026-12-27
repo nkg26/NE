@@ -220,7 +220,9 @@ function openLink_V2(event, propKey='uid'){
 
 
 
-
+function findJsonByUID(VAL){
+	return findP(default_master_links, 'uid', VAL);
+}
 
 function autoAddP_InList(PList, KEY1, VAL1, KEY2, VAL2){
 	let P = findP(PList, KEY1, VAL1);
